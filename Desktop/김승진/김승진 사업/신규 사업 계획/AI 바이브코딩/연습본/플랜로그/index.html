@@ -22,12 +22,8 @@
       font-family: -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
       line-height: 1.5;
     }
-    #app {
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 16px 12px 40px;
-    }
-    h1 { margin: 8px 0 12px; font-size: 1.6rem; }
+    #app { max-width: 560px; margin: 0 auto; padding: 16px 12px 96px; }
+    h1 { margin: 0; font-size: 1.6rem; }
     h2 { margin: 0 0 10px; font-size: 1.1rem; }
     [hidden] { display: none !important; }
 
@@ -39,18 +35,19 @@
       margin-bottom: 12px;
       box-shadow: 0 1px 4px rgba(0, 0, 0, .06);
     }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .sec-head h2 { margin: 0; }
 
-    /* 상단 이동 버튼 */
-    #app-nav { display: flex; gap: 8px; margin-bottom: 12px; }
-    .nav-btn {
-      flex: 1;
-      background: #e6e9f5;
-      color: var(--text);
+    /* 상단: 제목(왼쪽) + 랭킹 버튼(오른쪽) */
+    #app-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 14px; }
+    #nav-rank {
+      min-height: 40px; padding: 0 14px;
+      background: #fff6d6; color: #5c4400; font-weight: 700;
+      border: 2px solid var(--gold);
     }
-    .nav-btn.active { background: var(--accent); color: #fff; }
-    .nav-btn.rank.active { background: var(--gold); color: #3a2c00; }
+    #nav-rank.active { background: var(--gold); color: #3a2c00; }
 
-    /* 폼 공통 */
+    /* 폼 / 버튼 공통 */
     form { display: flex; gap: 8px; flex-wrap: wrap; }
     input[type="text"], select {
       flex: 1 1 140px;
@@ -77,42 +74,71 @@
     }
     button:hover { filter: brightness(1.08); }
     button:disabled { background: #cfd3de; color: #fff; cursor: not-allowed; filter: none; }
+    .mini { min-height: 34px; padding: 0 12px; font-size: .85rem; }
+    .empty { text-align: center; color: var(--muted); padding: 16px 0; }
+    .note { margin: 10px 0 0; color: var(--muted); font-size: .85rem; }
 
-    /* 진행률 */
-    #progress-total { margin: 0 0 8px; font-size: 1.3rem; font-weight: 700; }
-    #progress-by-category {
-      list-style: none; margin: 0; padding: 0;
-      display: flex; flex-wrap: wrap; gap: 6px;
+    /* ===== 플랜: 시간 설정 ===== */
+    #date-label { margin: 0 0 4px; color: var(--muted); font-size: .9rem; }
+    #slot-summary { margin: 0 0 10px; font-weight: 700; }
+    #slot-form { margin: 0 0 10px; padding: 10px; background: #f4f5ff; border-radius: 12px; }
+    #slot-form select { flex: 1 1 90px; height: 40px; }
+    #slot-form input[type="text"] { flex: 1 1 100%; height: 40px; }
+    #slot-form button { flex: 1 1 100%; }
+    #timetable { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .slot {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--c, var(--line));
+      border-radius: 10px;
+      background: #fff;
     }
-    #progress-by-category li {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: .85rem;
-      color: #fff;
-      background: var(--c);
+    .slot.now { box-shadow: 0 0 0 2px rgba(91, 108, 240, .35); }
+    .slot.certified { background: #f1faf3; }
+    .slot-row { display: flex; align-items: center; gap: 8px; }
+    .slot-time { flex: none; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .slot-emoji { flex: none; font-size: 1.2rem; }
+    .slot-cat { flex: none; padding: 1px 8px; border-radius: 999px; font-size: .75rem; color: #fff; background: var(--c); }
+    .slot-del { margin-left: auto; min-height: 30px; padding: 0 8px; background: transparent; color: var(--muted); }
+    .slot-del:hover { color: #c33; }
+    .slot-input { flex: 1 1 0; height: 38px; font-size: .95rem; }
+    .slot-cam, .slot-undo { flex: none; min-height: 38px; padding: 0 10px; font-size: .85rem; }
+    .slot-undo { background: #f1f2f6; color: #c33; }
+    .slot-photo {
+      flex: none; width: 38px; height: 38px;
+      object-fit: cover; border-radius: 8px; cursor: zoom-in;
+      border: 1px solid var(--line);
     }
 
-    /* 카테고리 */
+    /* ===== 플랜: 할 일 + 카테고리 ===== */
+    #progress-total { margin: 0 0 6px; font-size: 1.2rem; font-weight: 700; }
+    #progress-bar { height: 10px; background: #eceef5; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    #progress-fill { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
     #category-filter { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    #category-empty { margin: 0 0 10px; color: var(--muted); font-size: .9rem; }
+    #category-empty { margin: 0 0 10px; color: var(--muted); font-size: .85rem; }
+    #category-form { margin-bottom: 10px; padding: 10px; background: #f4f5ff; border-radius: 12px; }
+    #category-form select { flex: 0 0 70px; height: 40px; }
+    #category-form input[type="text"] { height: 40px; }
     .filter-btn {
-      min-height: 40px;
+      min-height: 38px;
       background: #eef0f6;
       color: var(--text);
       border: 2px solid transparent;
     }
     .filter-btn[style*="--c"] { border-color: var(--c); }
     .filter-btn.active { background: var(--c, var(--accent)); color: #fff; border-color: var(--c, var(--accent)); }
+    .chip-add { min-height: 38px; background: #fff; color: var(--accent); border: 2px dashed var(--accent); }
     .category-chip { display: inline-flex; align-items: center; }
     .category-chip .filter-btn { border-radius: 10px 0 0 10px; }
     .category-delete {
-      min-width: 36px; min-height: 40px; padding: 0;
+      min-width: 34px; min-height: 38px; padding: 0;
       background: #eef0f6; color: var(--muted);
       border-radius: 0 10px 10px 0;
     }
     .category-delete:hover { color: #d33; filter: none; }
-
-    /* 할 일 목록 */
+    #todo-form { margin-bottom: 12px; }
+    #todo-form select { flex: 0 1 130px; }
     #todo-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
     .todo-item {
       display: flex; align-items: center; gap: 10px;
@@ -123,42 +149,13 @@
       background: #fff;
     }
     .todo-item input[type="checkbox"] { width: 22px; height: 22px; flex: none; accent-color: var(--c); cursor: pointer; }
+    .todo-emoji { flex: none; font-size: 1.2rem; }
     .todo-text { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: text; }
     .todo-text.done { text-decoration: line-through; color: var(--muted); }
-    .todo-category {
-      flex: none;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: .75rem;
-      color: #fff;
-      background: var(--c);
-    }
     .todo-edit { flex: 1; height: 36px; }
     .todo-delete { flex: none; min-height: 36px; padding: 0 10px; background: #f1f2f6; color: #c33; font-size: .85rem; }
-    .empty { text-align: center; color: var(--muted); padding: 16px 0; }
 
-    /* 시간표 (0~24시) */
-    #date-label { margin: 0 0 4px; color: var(--muted); font-size: .9rem; }
-    #slot-summary { margin: 0 0 10px; font-weight: 700; }
-    #timetable { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-    .slot {
-      display: flex; align-items: center; gap: 8px;
-      padding: 6px 8px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #fff;
-    }
-    .slot.now { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(91, 108, 240, .15); }
-    .slot.certified { background: #f1faf3; border-color: #9ad3a6; }
-    .slot-time { flex: none; width: 74px; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .slot-input { flex: 1 1 0; height: 38px; font-size: .95rem; }
-    .slot-cam, .slot-undo { flex: none; min-height: 38px; padding: 0 10px; font-size: .85rem; }
-    .slot-undo { background: #f1f2f6; color: #c33; }
-    .slot-photo {
-      flex: none; width: 38px; height: 38px;
-      object-fit: cover; border-radius: 8px; cursor: zoom-in;
-      border: 1px solid var(--line);
-    }
+    /* ===== 사진 크게 보기 / 올리기 창 ===== */
     #photo-modal {
       position: fixed; inset: 0; z-index: 10;
       display: flex; align-items: center; justify-content: center;
@@ -166,10 +163,25 @@
       padding: 16px;
     }
     #photo-modal img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+    #post-modal, #member-modal {
+      position: fixed; inset: 0; z-index: 11;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0, 0, 0, .6); padding: 16px;
+    }
+    .modal-card {
+      width: 100%; max-width: 420px; max-height: 100%; overflow: auto;
+      background: var(--card); border-radius: 14px; padding: 14px;
+    }
+    .modal-card img { display: block; width: 100%; max-height: 50vh; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
+    .modal-card form { flex-direction: column; }
+    .modal-card input[type="text"], .modal-card select { flex: none; width: 100%; }
+    .modal-actions { display: flex; gap: 8px; }
+    .modal-actions button { flex: 1; }
+    .modal-actions .cancel { background: #eef0f6; color: var(--text); }
 
-    /* 랭킹 */
+    /* ===== 랭킹 ===== */
     #king-banner {
-      text-align: center; font-size: 1.15rem; font-weight: 700;
+      text-align: center; font-size: 1.1rem; font-weight: 700;
       padding: 14px; border-radius: 12px;
       background: #fff6d6; color: #5c4400;
       margin: 0 0 12px;
@@ -181,23 +193,111 @@
       border: 1px solid var(--line);
       border-radius: 10px;
     }
+    .rank-item.link { cursor: pointer; }
+    .rank-item.link:hover { background: #f8f9fd; }
     .rank-item.first { border-color: var(--gold); background: #fffbea; }
     .rank-no { flex: none; width: 34px; text-align: center; font-weight: 700; font-size: 1.1rem; }
     .rank-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
-    .rank-score { flex: none; font-size: .85rem; color: var(--muted); text-align: right; }
-    .rank-note { margin: 10px 0 0; color: var(--muted); font-size: .85rem; }
+    .rank-score { flex: none; font-size: .85rem; color: var(--muted); text-align: right; white-space: pre-line; }
+    .virtual-tag { margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: #e6e9f5; color: var(--muted); font-size: .65rem; font-weight: 400; vertical-align: middle; }
     #nickname-form input { height: 40px; }
+    .detail-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .detail-head h2 { flex: 1; margin: 0; overflow-wrap: anywhere; }
+    .detail-head button { min-height: 40px; background: #eef0f6; color: var(--text); }
+    .routine-box { padding: 10px 12px; margin-bottom: 10px; border-radius: 10px; background: #f4f5ff; font-size: .95rem; }
+    .routine-box b { display: block; margin-bottom: 2px; }
+    .plan-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+    .plan-time { flex: none; width: 100px; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .plan-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .plan-status { flex: none; font-weight: 700; }
+    .plan-status.ok { color: #2e9e4f; }
+    .plan-status.no { color: #d33; }
+    #detail-follow { width: 100%; margin-top: 12px; }
+    #detail-follow.on { background: #e6e9f5; color: var(--text); }
+    .unfollow { flex: none; min-height: 32px; padding: 0 10px; background: #f1f2f6; color: #c33; font-size: .8rem; }
+
+    /* ===== 로그: 일상사진 방 ===== */
+    #room-form, #join-form { margin-bottom: 8px; }
+    #join-input { text-transform: uppercase; }
+    .room-card {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--line); border-radius: 10px;
+      background: #fff; cursor: pointer;
+    }
+    .room-card:hover { background: #f8f9fd; }
+    .room-thumb {
+      flex: none; width: 52px; height: 52px; border-radius: 10px;
+      object-fit: cover; background: #eef0f6;
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+    }
+    .room-info { flex: 1; min-width: 0; }
+    .room-title-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .room-name { font-weight: 700; overflow-wrap: anywhere; }
+    .room-meta { font-size: .85rem; color: var(--muted); }
+    .room-icons { display: flex; flex: none; gap: 2px; }
+    .icon-btn { width: 34px; min-height: 34px; padding: 0; font-size: 1.1rem; background: transparent; color: var(--text); }
+    .icon-btn:hover { background: #eef0f6; filter: none; }
+    .room-head { display: flex; align-items: center; gap: 4px; margin-bottom: 10px; }
+    .room-head h2 { flex: 1; margin: 0 0 0 6px; overflow-wrap: anywhere; }
+    .room-head .back { min-height: 40px; background: #eef0f6; color: var(--text); }
+    .members { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; }
+    .member-chip { padding: 3px 10px; border-radius: 999px; background: #eef0f6; font-size: .85rem; }
+    .member-row { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; }
+    .member-row span { flex: 1; overflow-wrap: anywhere; }
+    .member-row button { min-height: 32px; padding: 0 10px; background: #f1f2f6; color: #c33; font-size: .85rem; }
+    .invite-box {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 12px; margin-bottom: 10px;
+      border: 2px dashed var(--accent); border-radius: 12px; background: #f4f5ff;
+    }
+    .invite-label { font-size: .85rem; color: var(--muted); }
+    #invite-code { flex: 1; font-size: 1.4rem; font-weight: 800; letter-spacing: .2em; color: var(--accent); }
+    .invite-box button { min-height: 38px; font-size: .85rem; }
+    .post { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+    .post img { display: block; width: 100%; max-height: 420px; object-fit: cover; cursor: zoom-in; }
+    .post-body { display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
+    .post-caption { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .post-time { font-size: .8rem; color: var(--muted); }
+    .post-delete { flex: none; min-height: 34px; padding: 0 10px; font-size: .85rem; background: #f1f2f6; color: #c33; }
+
+    /* ===== 하단 바: 플랜(네모) · 카메라(원형) · 로그(네모) ===== */
+    #bottom-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+      display: flex; justify-content: center; align-items: center; gap: 6px;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      background: var(--card);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, .06);
+    }
+    #bottom-bar .bar-btn {
+      width: 76px; height: 56px; padding: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      background: #e6e9f5; color: var(--text);
+      font-size: .75rem; line-height: 1.1; border-radius: 12px;
+    }
+    #bottom-bar .bar-btn span { font-size: 1.3rem; }
+    #bottom-bar .bar-btn.active { background: var(--accent); color: #fff; }
+    #bottom-bar #btn-camera {
+      width: 68px; height: 68px; min-height: 0; padding: 0;
+      margin-top: -22px;
+      border-radius: 50%;
+      background: var(--accent); color: #fff;
+      border: 4px solid var(--card);
+      box-shadow: 0 2px 8px rgba(91, 108, 240, .5);
+      font-size: 1.8rem;
+    }
 
     /* 휴대폰 폭 */
     @media (max-width: 480px) {
-      #app { padding: 10px 8px 32px; }
+      #app { padding: 10px 8px 96px; }
       select { flex: 1 1 100%; }
-      #todo-form button, #category-form button, #nickname-form button { flex: 1 1 100%; }
+      #todo-form select { flex: 1 1 100%; }
+      #todo-form button, #category-form button, #nickname-form button,
+      #room-form button, #join-form button { flex: 1 1 100%; }
+      #category-form select { flex: 0 0 70px; }
       .todo-item { flex-wrap: wrap; }
-      .todo-text { flex: 1 1 calc(100% - 40px); }
-      .slot { flex-wrap: wrap; }
-      .slot-time { width: auto; }
-      .slot-input { flex: 1 1 calc(100% - 90px); }
+      .todo-text { flex: 1 1 calc(100% - 80px); }
     }
   </style>
 </head>
@@ -206,52 +306,50 @@
 
     <header id="app-header">
       <h1>플랜로그</h1>
+      <button type="button" id="nav-rank" aria-label="랭킹">🏆 랭킹</button>
     </header>
 
-    <!-- 화면 이동 -->
-    <nav id="app-nav">
-      <button type="button" class="nav-btn" id="nav-plan">📝 오늘 계획</button>
-      <button type="button" class="nav-btn rank" id="nav-rank">🏆 랭킹</button>
-    </nav>
-
-    <!-- ===== 계획 화면 ===== -->
+    <!-- ===== 플랜 화면 ===== -->
     <div id="plan-view">
 
-      <!-- 시간표: 0시~24시 계획 + 사진 인증 -->
+      <!-- 원하는 시간대에 계획 설정 + 사진 인증 -->
       <section id="timetable-section" aria-label="시간별 계획">
-        <h2>시간별 계획·인증</h2>
+        <div class="sec-head">
+          <h2>시간별 계획·인증</h2>
+          <button type="button" id="slot-toggle" class="mini">＋ 시간 설정</button>
+        </div>
         <p id="date-label"></p>
         <p id="slot-summary"></p>
-        <ul id="timetable"></ul>
-      </section>
-
-      <!-- 진행률 영역: 전체 "2/5 완료(40%)" + 카테고리별 완료 수 -->
-      <section id="progress-section" aria-label="진행률">
-        <p id="progress-total"></p>
-        <ul id="progress-by-category"></ul>
-      </section>
-
-      <!-- 카테고리 영역: 직접 만들기 + 골라 보기 버튼 -->
-      <section id="category-section" aria-label="카테고리">
-        <div id="category-filter"></div>
-        <p id="category-empty">카테고리가 아직 없어요. 아래에서 직접 추가해 보세요.</p>
-        <form id="category-form">
-          <input id="category-input" type="text" placeholder="새 카테고리" maxlength="20">
-          <button type="submit">카테고리 추가</button>
+        <form id="slot-form" hidden>
+          <select id="slot-hour" aria-label="시간"></select>
+          <select id="slot-emoji" aria-label="이모지"></select>
+          <select id="slot-category" aria-label="카테고리"></select>
+          <input id="slot-text" type="text" list="todo-suggest" placeholder="이 시간에 할 일 (내 할 일에서 고를 수도 있어요)" maxlength="60">
+          <button type="submit">설정</button>
         </form>
+        <ul id="timetable"></ul>
+        <datalist id="todo-suggest"></datalist>
       </section>
 
-      <!-- 할 일 입력 영역 -->
-      <section id="todo-form-section" aria-label="할 일 입력">
-        <form id="todo-form">
-          <input id="todo-input" type="text" placeholder="할 일을 입력하세요">
-          <select id="todo-category"></select>
+      <!-- 할 일 + 카테고리 -->
+      <section id="todo-section" aria-label="할 일">
+        <div class="sec-head"><h2>할 일</h2></div>
+        <p id="progress-total"></p>
+        <div id="progress-bar"><div id="progress-fill"></div></div>
+
+        <div id="category-filter"></div>
+        <p id="category-empty">카테고리는 ＋ 카테고리 버튼으로 직접 만들 수 있어요.</p>
+        <form id="category-form" hidden>
+          <select id="category-emoji" aria-label="카테고리 이모지"></select>
+          <input id="category-input" type="text" placeholder="새 카테고리 이름" maxlength="20">
           <button type="submit">추가</button>
         </form>
-      </section>
 
-      <!-- 할 일 목록 -->
-      <section id="todo-list-section" aria-label="할 일 목록">
+        <form id="todo-form">
+          <input id="todo-input" type="text" placeholder="할 일을 입력하세요">
+          <select id="todo-category" aria-label="카테고리"></select>
+          <button type="submit">추가</button>
+        </form>
         <ul id="todo-list"></ul>
       </section>
 
@@ -259,25 +357,77 @@
 
     <!-- ===== 랭킹 화면 ===== -->
     <div id="rank-view" hidden>
-      <section aria-label="오늘의 실천왕">
-        <h2>🏆 오늘의 실천왕</h2>
-        <p id="king-banner"></p>
-        <ol id="today-ranking" class="rank-list"></ol>
-        <p class="rank-note">순위는 오늘 사진으로 인증한 시간 수가 많은 순이고, 같으면 실천율이 높은 쪽이 앞섭니다.
-          다른 사람과 함께 순위를 보려면 서버 연결이 필요해요(준비 중). 지금은 내 기록만 표시됩니다.</p>
-      </section>
+      <div id="rank-main">
+        <section aria-label="오늘의 실천왕">
+          <h2>🏆 오늘의 실천왕</h2>
+          <p id="king-banner"></p>
+          <ol id="today-ranking" class="rank-list"></ol>
+          <p class="note">실천왕을 누르면 그 사람의 루틴과 계획표를 볼 수 있어요. 순위는 오늘 사진으로 인증한 시간 수가 많은 순이고,
+            같으면 실천율이 높은 쪽이 앞섭니다. <b>가상</b> 표시가 붙은 사람은 예시용 가상 인물이에요(서버 연결 전).</p>
+        </section>
 
-      <section aria-label="내 이름">
-        <h2>내 이름</h2>
-        <form id="nickname-form">
-          <input id="nickname-input" type="text" placeholder="랭킹에 표시할 이름" maxlength="12">
-          <button type="submit">저장</button>
+        <section id="follow-section" aria-label="팔로우한 계획표">
+          <h2>⭐ 내가 팔로우한 계획표</h2>
+          <ul id="follow-list" class="rank-list"></ul>
+        </section>
+
+        <section aria-label="내 이름">
+          <h2>내 이름</h2>
+          <form id="nickname-form">
+            <input id="nickname-input" type="text" placeholder="랭킹에 표시할 이름" maxlength="12">
+            <button type="submit">저장</button>
+          </form>
+        </section>
+
+        <section aria-label="실천왕 기록 모음">
+          <h2>나의 실천왕 기록 모음</h2>
+          <ol id="history-ranking" class="rank-list"></ol>
+        </section>
+      </div>
+
+      <!-- 실천왕의 루틴·계획표 -->
+      <section id="rank-detail" aria-label="실천왕 계획표" hidden>
+        <div class="detail-head">
+          <button type="button" id="detail-back">← 랭킹</button>
+          <h2 id="detail-title"></h2>
+        </div>
+        <div class="routine-box"><b id="detail-routine-title"></b><span id="detail-routine"></span></div>
+        <p id="detail-summary"></p>
+        <ul id="detail-table" class="rank-list"></ul>
+        <button type="button" id="detail-follow"></button>
+        <p class="note">가상 인물의 예시 계획표예요. 마음에 들면 팔로우해 두고 참고해 보세요.</p>
+      </section>
+    </div>
+
+    <!-- ===== 로그 화면: 일상사진 방 ===== -->
+    <div id="log-view" hidden>
+      <section id="room-list-section" aria-label="일상사진 방 목록">
+        <h2>🗂 일상사진 방</h2>
+        <form id="room-form">
+          <input id="room-input" type="text" placeholder="새 방 이름 (예: 운동 일상)" maxlength="20">
+          <button type="submit">방 만들기</button>
         </form>
+        <form id="join-form">
+          <input id="join-input" type="text" placeholder="초대 코드 6자리 입력" maxlength="6" autocomplete="off">
+          <button type="submit">🔑 코드로 참여</button>
+        </form>
+        <p class="note">초대 코드는 가상 코드예요. 친구와 실제로 함께 쓰는 방은 서버 연결 후 가능하고(준비 중),
+          지금은 코드를 입력하면 같은 코드의 방이 내 기기에 만들어집니다.</p>
+        <ul id="room-list" class="rank-list" style="margin-top:12px"></ul>
       </section>
 
-      <section aria-label="실천왕 기록 모음">
-        <h2>나의 실천왕 기록 모음</h2>
-        <ol id="history-ranking" class="rank-list"></ol>
+      <section id="room-detail-section" aria-label="방 사진" hidden>
+        <div class="room-head">
+          <button type="button" class="back" id="room-back">←</button>
+          <h2 id="room-title"></h2>
+          <span class="room-icons">
+            <button type="button" class="icon-btn" id="room-members-btn" title="인원 추가" aria-label="인원 추가">👥</button>
+            <button type="button" class="icon-btn" id="room-code-btn" title="초대 코드" aria-label="초대 코드">🔗</button>
+            <button type="button" class="icon-btn" id="room-delete" title="방 삭제" aria-label="방 삭제">🗑</button>
+          </span>
+        </div>
+        <div id="room-members" class="members"></div>
+        <ul id="post-list" class="rank-list"></ul>
       </section>
     </div>
 
@@ -286,6 +436,51 @@
 
   </main>
 
+  <!-- 방 인원·초대 코드 창 -->
+  <div id="member-modal" hidden>
+    <div class="modal-card">
+      <h2 id="member-title"></h2>
+      <div class="invite-box">
+        <div>
+          <div class="invite-label">🔗 초대 코드 (가상)</div>
+          <div id="invite-code"></div>
+        </div>
+        <button type="button" id="invite-copy">코드 복사</button>
+      </div>
+      <ul id="member-list" class="rank-list"></ul>
+      <form id="member-form" style="margin-top:10px">
+        <input id="member-input" type="text" placeholder="추가할 사람 이름" maxlength="10">
+        <button type="submit">인원 추가</button>
+      </form>
+      <p class="note">방은 최대 8명까지예요. 서버 연결 전이라 지금은 이름만 기록되고, 실제 초대는 서버 연결 후 가능합니다.</p>
+      <div class="modal-actions" style="margin-top:10px">
+        <button type="button" class="cancel" id="member-close">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 맨 아래 바: 플랜 / 카메라 / 로그 -->
+  <nav id="bottom-bar" aria-label="하단 메뉴">
+    <button type="button" id="btn-plan" class="bar-btn"><span>📝</span>플랜</button>
+    <button type="button" id="btn-camera" aria-label="카메라">📷</button>
+    <button type="button" id="btn-log" class="bar-btn"><span>🗂</span>로그</button>
+  </nav>
+  <!-- 일상사진 선택(카메라) -->
+  <input id="camera-input" type="file" accept="image/*" capture="environment" hidden>
+  <!-- 찍은 사진을 방에 올리는 창 -->
+  <div id="post-modal" hidden>
+    <div class="modal-card">
+      <img id="post-preview" alt="찍은 사진">
+      <form id="post-form">
+        <select id="post-room" aria-label="올릴 방"></select>
+        <input id="post-caption" type="text" placeholder="한 줄 메모 (선택)" maxlength="80">
+        <div class="modal-actions">
+          <button type="button" class="cancel" id="post-cancel">취소</button>
+          <button type="submit">올리기</button>
+        </div>
+      </form>
+    </div>
+  </div>
   <!-- 인증 사진 선택(카메라/앨범) -->
   <input id="photo-input" type="file" accept="image/*" capture="environment" hidden>
   <!-- 인증 사진 크게 보기 -->
@@ -293,24 +488,65 @@
 
   <script>
     // ===== 데이터 모양 =====
-    // 할 일:    { id, text, done, category }   category가 ''이면 미분류
-    // 카테고리: { name, color }   (처음엔 0개, 이용자가 직접 추가)
-    // 하루:     days['YYYY-MM-DD'] = { slots: { 0..23: { text, photo, certified } } }
-    //           (0번 칸 = 0시~1시, 23번 칸 = 23시~24시)
+    // 할 일:    { id, text, done, category, emoji }   category가 ''이면 미분류
+    // 카테고리: { name, color, emoji }   (처음엔 0개, 이용자가 직접 추가)
+    // 하루:     days['YYYY-MM-DD'] = { slots: { 시작시: { text, photo, certified, category, emoji } } }
+    //           (내가 설정한 시간 칸만 저장된다. 6 = 6시~7시)
+    // 방:       { id, name, code, members[] }   사진: { id, roomId, photo, caption, ts }
     const state = {
       todos: [],
       categories: [],
       days: {},
       nickname: '',
+      rooms: [],
+      posts: [],
+      following: [],      // 팔로우한 실천왕(가상) id 목록
+      openRoom: null,
+      draftPhoto: '',
       filter: 'all',      // 'all' | 카테고리 이름 | UNCATEGORIZED
       editingId: null,
-      view: 'plan'        // 'plan' | 'rank'
+      view: 'plan',       // 'plan' | 'rank' | 'log'
+      rankDetail: null,   // 랭킹에서 열어 본 실천왕 id
+      showCatForm: false,
+      showSlotForm: false
     };
 
     const UNCATEGORIZED = '__none__';
+    const EMOJIS = ['📌', '🏃', '💪', '📚', '💼', '💻', '🍽️', '🧹', '🛒', '🎨', '🎵', '🧘', '🚗', '💤', '❤️', '⭐'];
+    const DEFAULT_EMOJI = '📝';
+    const MAX_MEMBERS = 8;
     const PALETTE = ['#e57373', '#64b5f6', '#81c784', '#ffb74d', '#ba68c8', '#4db6ac', '#f06292', '#a1887f'];
-    const PHOTO_KEEP_DAYS = 7;   // 이보다 오래된 날의 사진은 지워 저장 공간을 아낀다(인증 기록은 유지)
+    const PHOTO_KEEP_DAYS = 7;
     const PHOTO_MAX_SIDE = 640;
+
+    // ===== 가상 실천왕 (서버 연결 전 예시 데이터) =====
+    // plan: [시작시, 이모지, 할 일, 실천 여부(1=완료, 0=미실천)]
+    const VIRTUAL_KINGS = [
+      { id: 'v1', name: '지민', avatar: '🏃', title: '새벽 러닝 & 영어 루틴',
+        routine: '5시에 일어나 러닝과 스트레칭으로 몸을 깨우고, 오전엔 업무에 몰입, 저녁엔 영어 공부와 일기로 하루를 마무리해요.',
+        plan: [[5, '🏃', '새벽 러닝 5km', 1], [6, '🧘', '스트레칭·샤워', 1], [7, '🍽️', '단백질 아침식사', 1],
+               [9, '💼', '업무 집중 (딥워크)', 1], [12, '🚶', '점심 산책 20분', 1], [19, '📚', '영어 공부 1시간', 1], [22, '✍️', '하루 일기 쓰기', 0]] },
+      { id: 'v2', name: '도윤', avatar: '📚', title: '50분 공부 + 10분 휴식',
+        routine: '오전에 개념을 정리하고 문제풀이, 점심 뒤엔 가벼운 홈트로 졸음을 쫓은 다음 밤에 복습 노트로 정리해요.',
+        plan: [[8, '📚', '수학 개념 정리', 1], [9, '📚', '수학 문제풀이', 1], [10, '🧘', '10분 휴식·스트레칭', 1],
+               [14, '💪', '홈트 30분', 1], [15, '📚', '영어 독해', 1], [21, '📝', '복습 노트 정리', 0]] },
+      { id: 'v3', name: '서연', avatar: '💪', title: '퇴근 후 운동 루틴',
+        routine: '식단은 미리 준비해 두고, 퇴근 후 헬스와 요가로 운동을 마친 뒤 11시에 잠자리에 들어요.',
+        plan: [[7, '🍽️', '아침 샐러드', 1], [12, '🍽️', '도시락 점심', 1], [18, '💪', '헬스 하체 운동', 1],
+               [20, '🧘', '요가 스트레칭', 1], [23, '💤', '11시 취침', 0]] },
+      { id: 'v4', name: '하준', avatar: '🎨', title: '창작 몰입 루틴',
+        routine: '오전엔 스케치로 손을 풀고, 오후엔 음악과 함께 작업에 집중해요. 저녁엔 작업 일지를 남겨요.',
+        plan: [[9, '🎨', '스케치 연습', 1], [11, '🎵', '작업 BGM 정하고 작곡', 1], [15, '💻', '포트폴리오 작업', 1],
+               [18, '🛒', '재료 장보기', 0], [21, '📝', '작업 일지', 0]] },
+      { id: 'v5', name: '유나', avatar: '🧘', title: '마음 챙김 루틴',
+        routine: '아침 명상과 감사일기로 하루를 시작하고, 잠들기 전엔 수면 루틴으로 마음을 가라앉혀요.',
+        plan: [[6, '🧘', '명상 15분', 1], [8, '📖', '감사일기', 1], [13, '🚶', '점심 산책', 0], [22, '💤', '수면 루틴', 0]] }
+    ];
+    function kingStats(k) {
+      const planned = k.plan.length;
+      const cert = k.plan.filter(p => p[3]).length;
+      return { planned, cert, rate: percent(cert, planned) };
+    }
 
     // ===== 저장소 =====
     // 지금은 localStorage 사용. 서버는 차후 추가: load/save를 서버용으로 바꿔 끼운다.
@@ -320,22 +556,46 @@
         try {
           const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
           if (!data || !Array.isArray(data.todos) || !Array.isArray(data.categories)) return;
-          state.categories = data.categories.filter(c => c && typeof c.name === 'string' && typeof c.color === 'string');
+          state.categories = data.categories
+            .filter(c => c && typeof c.name === 'string' && typeof c.color === 'string')
+            .map(c => ({ name: c.name, color: c.color, emoji: typeof c.emoji === 'string' && c.emoji ? c.emoji : EMOJIS[0] }));
           state.todos = data.todos.filter(t => t && typeof t.text === 'string')
             .map(t => ({
               id: String(t.id),
               text: t.text,
               done: !!t.done,
-              category: typeof t.category === 'string' ? t.category : ''
+              category: typeof t.category === 'string' ? t.category : '',
+              emoji: typeof t.emoji === 'string' ? t.emoji : ''
             }));
           state.nickname = typeof data.nickname === 'string' ? data.nickname : '';
           state.days = cleanDays(data.days);
+          if (Array.isArray(data.following)) {
+            state.following = data.following.filter(id => VIRTUAL_KINGS.some(k => k.id === id));
+          }
+          if (Array.isArray(data.rooms)) {
+            state.rooms = data.rooms
+              .filter(r => r && typeof r.id === 'string' && typeof r.name === 'string')
+              .map(r => ({
+                id: r.id, name: r.name,
+                code: typeof r.code === 'string' && r.code ? r.code : makeCode(),
+                members: Array.isArray(r.members) ? r.members.filter(m => typeof m === 'string').slice(0, MAX_MEMBERS - 1) : []
+              }));
+          }
+          if (Array.isArray(data.posts)) {
+            state.posts = data.posts
+              .filter(p => p && typeof p.photo === 'string' && state.rooms.some(r => r.id === p.roomId))
+              .map(p => ({
+                id: String(p.id), roomId: p.roomId, photo: p.photo,
+                caption: typeof p.caption === 'string' ? p.caption : '', ts: Number(p.ts) || 0
+              }));
+          }
         } catch (e) { /* 비었거나 손상된 데이터: 빈 상태로 시작 */ }
       },
       save() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            todos: state.todos, categories: state.categories, days: state.days, nickname: state.nickname
+            todos: state.todos, categories: state.categories, days: state.days, nickname: state.nickname,
+            rooms: state.rooms, posts: state.posts, following: state.following
           }));
           return true;
         } catch (e) {
@@ -348,8 +608,11 @@
     // ===== 서버 (비워둠 — 차후 추가) =====
     const server = {
       // 예: 로그인, 방 참여, 계획 공유, 인증, 갓생 리스트, 루틴 공유
-      // 다른 사람들의 오늘 랭킹 [{ name, cert, planned, rate }] — 서버 연결 전에는 비어 있음
-      todayRanking() { return []; }
+      // 오늘의 실천왕 후보. 서버 연결 전에는 가상 인물을 보여 준다.
+      kings() { return VIRTUAL_KINGS; },
+      todayRanking() {
+        return this.kings().map(k => ({ id: k.id, name: k.name, avatar: k.avatar, virtual: true, ...kingStats(k) }));
+      }
     };
 
     // ===== 유틸 =====
@@ -365,6 +628,27 @@
     }
     function labelOf(categoryName) {
       return categoryName === '' ? '미분류' : categoryName;
+    }
+    function emojiOfCategory(name) {
+      const c = state.categories.find(c => c.name === name);
+      return c ? c.emoji : DEFAULT_EMOJI;
+    }
+    function hourLabel(h) { return `${pad(h)}:00~${pad(h + 1)}:00`; }
+    function fillEmojiSelects() {
+      EMOJIS.forEach(e => $('category-emoji').appendChild(el('option', { value: e }, e)));
+      $('slot-emoji').appendChild(el('option', { value: '' }, '이모지 자동'));
+      EMOJIS.forEach(e => $('slot-emoji').appendChild(el('option', { value: e }, e)));
+      for (let h = 0; h < 24; h++) $('slot-hour').appendChild(el('option', { value: String(h) }, hourLabel(h)));
+    }
+    // 방 초대용 가상 코드(6자리). 서버가 생기면 서버가 발급하는 코드로 바꾼다.
+    function makeCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code;
+      do {
+        code = '';
+        for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      } while (state.rooms.some(r => r.code === code));
+      return code;
     }
     function makeId() {
       return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -395,7 +679,9 @@
           slots[h] = {
             text: s.text,
             photo: key >= limitKey && typeof s.photo === 'string' ? s.photo : '',
-            certified: !!s.certified
+            certified: !!s.certified,
+            category: typeof s.category === 'string' ? s.category : '',
+            emoji: typeof s.emoji === 'string' ? s.emoji : ''
           };
         }
         out[key] = { slots };
@@ -420,7 +706,7 @@
     function addTodo(text, category) {
       text = text.trim();
       if (!text) return false;
-      state.todos.push({ id: makeId(), text, done: false, category });
+      state.todos.push({ id: makeId(), text, done: false, category, emoji: '' });
       commit();
       return true;
     }
@@ -439,12 +725,13 @@
       state.editingId = null;
       commit();
     }
-    function addCategory(name) {
+    function addCategory(name, emoji) {
       name = name.trim();
       if (!name || name === UNCATEGORIZED || name === '미분류') return false;
       if (state.categories.some(c => c.name === name)) return false;
       const color = PALETTE[state.categories.length % PALETTE.length];
-      state.categories.push({ name, color });
+      state.categories.push({ name, color, emoji: emoji || EMOJIS[0] });
+      state.showCatForm = false;
       commit();
       return true;
     }
@@ -460,20 +747,36 @@
       commit();
     }
 
-    // ===== 시간표 동작 =====
-    function setSlotText(hour, text) {
-      const slots = todaySlots();
+    // ===== 시간 계획 동작 =====
+    // 내가 원하는 시간에 계획 설정
+    function addSlot(hour, text, category, emoji) {
       text = text.trim();
-      if (!text) {
-        delete slots[hour];             // 계획을 지우면 인증도 함께 지운다
-      } else if (slots[hour]) {
-        slots[hour].text = text;
-      } else {
-        slots[hour] = { text, photo: '', certified: false };
+      if (!text) return false;
+      const slots = todaySlots();
+      if (slots[hour]) {
+        alert(`${hourLabel(hour)}에는 이미 계획이 있어요. 목록에서 글을 고치거나 삭제한 뒤 다시 설정해 주세요.`);
+        return false;
       }
-      storage.save();
-      renderSlotSummary();
-      renderRanking();
+      // 내 할 일 목록에서 고른 글이면 그 할 일의 카테고리·이모지를 이어받는다
+      const todo = state.todos.find(t => t.text === text);
+      if (!category && !emoji && todo) { category = todo.category; emoji = todo.emoji; }
+      slots[hour] = { text, photo: '', certified: false, category, emoji };
+      state.showSlotForm = false;
+      commit();
+      return true;
+    }
+    function editSlotText(hour, text) {
+      const slot = todaySlots()[hour];
+      text = text.trim();
+      if (slot && text) slot.text = text;   // 빈 값이면 기존 글 유지
+      commit();
+    }
+    function deleteSlot(hour) {
+      const slots = todaySlots();
+      if (!slots[hour]) return;
+      if (slots[hour].certified && !confirm('인증한 사진도 함께 삭제돼요. 이 시간 계획을 삭제할까요?')) return;
+      delete slots[hour];
+      commit();
     }
 
     // 사진을 줄여서 JPEG 데이터 주소로 만든다(저장 공간 절약)
@@ -541,6 +844,19 @@
       commit();
     }
 
+    // ===== 랭킹 동작 =====
+    function toggleFollow(id) {
+      state.following = state.following.includes(id)
+        ? state.following.filter(f => f !== id)
+        : state.following.concat(id);
+      commit();
+    }
+    function openKing(id) {
+      state.rankDetail = id;
+      render();
+      window.scrollTo(0, 0);
+    }
+
     function commit() {
       storage.save();
       render();
@@ -550,8 +866,10 @@
     function render() {
       $('plan-view').hidden = state.view !== 'plan';
       $('rank-view').hidden = state.view !== 'rank';
-      $('nav-plan').classList.toggle('active', state.view === 'plan');
+      $('log-view').hidden = state.view !== 'log';
+      $('btn-plan').classList.toggle('active', state.view === 'plan');
       $('nav-rank').classList.toggle('active', state.view === 'rank');
+      $('btn-log').classList.toggle('active', state.view === 'log');
 
       renderTimetable();
       renderProgress();
@@ -559,12 +877,13 @@
       renderCategorySelect();
       renderTodoList();
       renderRanking();
+      renderLog();
     }
 
     function renderSlotSummary() {
       const { planned, cert, rate } = dayStats({ slots: todaySlots() });
       $('slot-summary').textContent = planned === 0
-        ? '시간별 계획을 적고, 실행하면 사진으로 인증해 보세요.'
+        ? '＋ 시간 설정 버튼으로 원하는 시간대의 계획을 추가해 보세요.'
         : `오늘 인증 ${cert}/${planned}시간 (${rate}%)`;
     }
 
@@ -574,45 +893,88 @@
         { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' });
       renderSlotSummary();
 
+      // 시간 설정 폼
+      $('slot-form').hidden = !state.showSlotForm;
+      $('slot-toggle').textContent = state.showSlotForm ? '✕ 닫기' : '＋ 시간 설정';
+      const catSel = $('slot-category');
+      const prevCat = catSel.value;
+      catSel.textContent = '';
+      catSel.appendChild(el('option', { value: '' }, '카테고리 없음'));
+      state.categories.forEach(c => catSel.appendChild(el('option', { value: c.name }, `${c.emoji} ${c.name}`)));
+      catSel.value = state.categories.some(c => c.name === prevCat) ? prevCat : '';
+
+      const suggest = $('todo-suggest');
+      suggest.textContent = '';
+      state.todos.forEach(t => suggest.appendChild(el('option', { value: t.text })));
+
+      // 내가 설정한 시간만 시간순으로 표시
       const slots = todaySlots();
+      const hours = Object.keys(slots).map(Number).sort((a, b) => a - b);
       const list = $('timetable');
       list.textContent = '';
-      for (let h = 0; h < 24; h++) {
+      if (hours.length === 0) {
+        const li = el('li', null, '아직 설정한 시간이 없어요.');
+        li.className = 'empty';
+        list.appendChild(li);
+        return;
+      }
+      hours.forEach(h => {
         const s = slots[h];
+        const cat = state.categories.find(c => c.name === s.category);
         const li = el('li');
-        li.className = 'slot' + (h === now.getHours() ? ' now' : '') + (s && s.certified ? ' certified' : '');
+        li.className = 'slot' + (h === now.getHours() ? ' now' : '') + (s.certified ? ' certified' : '');
+        if (cat) li.style.setProperty('--c', cat.color);
 
-        li.appendChild(el('span', null, `${pad(h)}:00~${pad(h + 1)}:00`)).className = 'slot-time';
+        const row1 = el('div');
+        row1.className = 'slot-row';
+        row1.appendChild(el('span', null, hourLabel(h))).className = 'slot-time';
+        row1.appendChild(el('span', null, s.emoji || (cat ? cat.emoji : DEFAULT_EMOJI))).className = 'slot-emoji';
+        if (cat) row1.appendChild(el('span', null, cat.name)).className = 'slot-cat';
+        const del = el('button', { type: 'button', title: '이 시간 삭제' }, '✕');
+        del.className = 'slot-del';
+        del.setAttribute('aria-label', `${h}시 계획 삭제`);
+        del.addEventListener('click', () => deleteSlot(h));
+        row1.appendChild(del);
+        li.appendChild(row1);
 
-        const input = el('input', { type: 'text', value: s ? s.text : '', placeholder: '이 시간 계획', maxLength: 60 });
+        const row2 = el('div');
+        row2.className = 'slot-row';
+        const input = el('input', { type: 'text', value: s.text, maxLength: 60 });
         input.className = 'slot-input';
         input.setAttribute('aria-label', `${h}시 계획`);
-        input.addEventListener('change', () => setSlotText(h, input.value));
+        input.addEventListener('change', () => {
+          // 내용을 바꾸는 즉시 저장. 다시 그리면 눌러 둔 버튼이 사라지므로 화면은 그대로 둔다.
+          const text = input.value.trim();
+          if (!text) { input.value = s.text; return; }
+          s.text = text;
+          storage.save();
+        });
         input.addEventListener('keydown', e => { if (e.key === 'Enter') input.blur(); });
-        li.appendChild(input);
+        row2.appendChild(input);
 
-        if (s && s.certified) {
+        if (s.certified) {
           if (s.photo) {
             const img = el('img', { src: s.photo, alt: `${h}시 인증 사진` });
             img.className = 'slot-photo';
             img.addEventListener('click', () => openPhoto(s.photo));
-            li.appendChild(img);
+            row2.appendChild(img);
           } else {
-            li.appendChild(el('span', null, '✅')); // 오래되어 사진은 지워졌지만 인증 기록은 남음
+            row2.appendChild(el('span', null, '✅')); // 오래되어 사진은 지워졌지만 인증 기록은 남음
           }
           const undo = el('button', { type: 'button' }, '취소');
           undo.className = 'slot-undo';
           undo.addEventListener('click', () => undoCertify(h));
-          li.appendChild(undo);
+          row2.appendChild(undo);
         } else {
           const cam = el('button', { type: 'button' }, '📷 인증');
           cam.className = 'slot-cam';
           if (h > now.getHours()) { cam.disabled = true; cam.title = '아직 시작되지 않은 시간이에요'; }
           cam.addEventListener('click', () => startCertify(h));
-          li.appendChild(cam);
+          row2.appendChild(cam);
         }
+        li.appendChild(row2);
         list.appendChild(li);
-      }
+      });
     }
 
     function openPhoto(src) {
@@ -624,25 +986,20 @@
       const total = state.todos.length;
       const done = state.todos.filter(t => t.done).length;
       $('progress-total').textContent = `${done}/${total} 완료(${percent(done, total)}%)`;
-
-      const list = $('progress-by-category');
-      list.textContent = '';
-      const names = state.categories.map(c => c.name);
-      if (state.todos.some(t => t.category === '')) names.push('');
-      names.forEach(name => {
-        const items = state.todos.filter(t => t.category === name);
-        const d = items.filter(t => t.done).length;
-        const li = el('li', null, `${labelOf(name)} ${d}/${items.length}`);
-        li.style.setProperty('--c', colorOf(name));
-        list.appendChild(li);
-      });
+      $('progress-fill').style.width = percent(done, total) + '%';
     }
 
     function renderCategoryFilter() {
       const box = $('category-filter');
       box.textContent = '';
       $('category-empty').hidden = state.categories.length > 0;
+      $('category-form').hidden = !state.showCatForm;
 
+      // 필터 버튼에 카테고리별 완료 수를 함께 표시한다 (예: 🏃 운동 1/2)
+      const counts = name => {
+        const items = state.todos.filter(t => name === null || t.category === name);
+        return `${items.filter(t => t.done).length}/${items.length}`;
+      };
       const addFilterButton = (key, label, color) => {
         const b = el('button', { type: 'button' }, label);
         b.className = 'filter-btn' + (state.filter === key ? ' active' : '');
@@ -651,11 +1008,11 @@
         return b;
       };
 
-      box.appendChild(addFilterButton('all', '전체'));
+      box.appendChild(addFilterButton('all', `📋 전체 ${counts(null)}`));
       state.categories.forEach(c => {
         const wrap = el('span');
         wrap.className = 'category-chip';
-        wrap.appendChild(addFilterButton(c.name, c.name, c.color));
+        wrap.appendChild(addFilterButton(c.name, `${c.emoji} ${c.name} ${counts(c.name)}`, c.color));
         const del = el('button', { type: 'button', title: '카테고리 삭제' }, '✕');
         del.className = 'category-delete';
         del.setAttribute('aria-label', `${c.name} 카테고리 삭제`);
@@ -664,16 +1021,24 @@
         box.appendChild(wrap);
       });
       if (state.todos.some(t => t.category === '')) {
-        box.appendChild(addFilterButton(UNCATEGORIZED, '미분류'));
+        box.appendChild(addFilterButton(UNCATEGORIZED, `${DEFAULT_EMOJI} 미분류 ${counts('')}`));
       }
+      const add = el('button', { type: 'button' }, state.showCatForm ? '✕ 닫기' : '＋ 카테고리');
+      add.className = 'chip-add';
+      add.addEventListener('click', () => {
+        state.showCatForm = !state.showCatForm;
+        render();
+        if (state.showCatForm) $('category-input').focus();
+      });
+      box.appendChild(add);
     }
 
     function renderCategorySelect() {
       const sel = $('todo-category');
       const prev = sel.value;
       sel.textContent = '';
-      sel.appendChild(el('option', { value: '' }, '미분류'));
-      state.categories.forEach(c => sel.appendChild(el('option', { value: c.name }, c.name)));
+      sel.appendChild(el('option', { value: '' }, `${DEFAULT_EMOJI} 미분류`));
+      state.categories.forEach(c => sel.appendChild(el('option', { value: c.name }, `${c.emoji} ${c.name}`)));
       // 현재 보고 있는 카테고리를 기본 선택, 아니면 이전 선택 유지
       const wanted = state.categories.some(c => c.name === state.filter) ? state.filter : prev;
       sel.value = state.categories.some(c => c.name === wanted) ? wanted : '';
@@ -723,15 +1088,12 @@
           input.focus();
           input.select();
         } else {
+          li.appendChild(el('span', null, t.emoji || emojiOfCategory(t.category))).className = 'todo-emoji';
           const span = el('span', null, t.text);
           span.className = 'todo-text' + (t.done ? ' done' : '');
           span.title = '더블클릭하여 수정';
           span.addEventListener('dblclick', () => { state.editingId = t.id; render(); });
           li.appendChild(span);
-
-          const badge = el('span', null, labelOf(t.category));
-          badge.className = 'todo-category';
-          li.appendChild(badge);
           list.appendChild(li);
         }
 
@@ -752,26 +1114,68 @@
     }
 
     function renderRanking() {
+      const showDetail = state.rankDetail && VIRTUAL_KINGS.some(k => k.id === state.rankDetail);
+      if (!showDetail) state.rankDetail = null;
+      $('rank-main').hidden = !!state.rankDetail;
+      $('rank-detail').hidden = !state.rankDetail;
+      if (state.rankDetail) { renderKingDetail(); return; }
+
       const me = dayStats({ slots: todaySlots() });
-      const board = [{ name: state.nickname || '나', mine: true, ...me }]
-        .concat(server.todayRanking().map(r => ({ ...r, mine: false })))
+      const board = [{ id: 'me', name: state.nickname || '나', avatar: '🙋', mine: true, ...me }]
+        .concat(server.todayRanking())
         .sort(byScore);
 
       const king = board[0];
       $('king-banner').textContent = king.cert > 0
-        ? `👑 ${king.mine && !state.nickname ? '내' : king.name} 님이 오늘의 실천왕!`
+        ? `👑 ${king.mine && !state.nickname ? '내' : king.avatar + ' ' + king.name} 님이 오늘의 실천왕!`
         : '아직 인증한 사람이 없어요. 첫 인증으로 오늘의 실천왕에 도전해 보세요!';
 
       const ol = $('today-ranking');
       ol.textContent = '';
       board.forEach((r, i) => {
         const li = el('li');
-        li.className = 'rank-item' + (i === 0 && r.cert > 0 ? ' first' : '');
+        li.className = 'rank-item' + (i === 0 && r.cert > 0 ? ' first' : '') + (r.mine ? '' : ' link');
         li.appendChild(el('span', null, rankMark(i, r.cert))).className = 'rank-no';
-        li.appendChild(el('span', null, r.name + (r.mine && state.nickname ? ' (나)' : ''))).className = 'rank-name';
+        const name = el('span');
+        name.className = 'rank-name';
+        name.appendChild(document.createTextNode(`${r.avatar} ${r.name}` + (r.mine && state.nickname ? ' (나)' : '')
+          + (state.following.includes(r.id) ? ' ⭐' : '')));
+        if (r.virtual) name.appendChild(el('span', null, '가상')).className = 'virtual-tag';
+        li.appendChild(name);
         li.appendChild(el('span', null, `인증 ${r.cert}/${r.planned}시간\n실천율 ${r.rate}%`)).className = 'rank-score';
-        li.lastChild.style.whiteSpace = 'pre-line';
+        if (!r.mine) {
+          li.tabIndex = 0;
+          li.setAttribute('role', 'button');
+          li.addEventListener('click', () => openKing(r.id));
+          li.addEventListener('keydown', e => { if (e.key === 'Enter') openKing(r.id); });
+        }
         ol.appendChild(li);
+      });
+
+      // 팔로우한 계획표
+      const fl = $('follow-list');
+      fl.textContent = '';
+      const followed = state.following.map(id => VIRTUAL_KINGS.find(k => k.id === id)).filter(Boolean);
+      if (followed.length === 0) {
+        const li = el('li', null, '아직 팔로우한 계획표가 없어요. 실천왕을 눌러 도움이 될 계획표를 팔로우해 보세요.');
+        li.className = 'empty';
+        fl.appendChild(li);
+      }
+      followed.forEach(k => {
+        const li = el('li');
+        li.className = 'rank-item link';
+        li.appendChild(el('span', null, k.avatar)).className = 'rank-no';
+        const name = el('span');
+        name.className = 'rank-name';
+        name.appendChild(document.createTextNode(`${k.name} · ${k.title}`));
+        name.appendChild(el('span', null, '가상')).className = 'virtual-tag';
+        li.appendChild(name);
+        const un = el('button', { type: 'button' }, '해제');
+        un.className = 'unfollow';
+        un.addEventListener('click', e => { e.stopPropagation(); toggleFollow(k.id); });
+        li.appendChild(un);
+        li.addEventListener('click', () => openKing(k.id));
+        fl.appendChild(li);
       });
 
       if (document.activeElement !== $('nickname-input')) $('nickname-input').value = state.nickname;
@@ -795,8 +1199,290 @@
         li.appendChild(el('span', null, rankMark(i, r.cert))).className = 'rank-no';
         li.appendChild(el('span', null, r.key + (r.key === dateKey() ? ' (오늘)' : ''))).className = 'rank-name';
         li.appendChild(el('span', null, `인증 ${r.cert}/${r.planned}시간\n실천율 ${r.rate}%`)).className = 'rank-score';
-        li.lastChild.style.whiteSpace = 'pre-line';
         hl.appendChild(li);
+      });
+    }
+
+    // 실천왕의 루틴·계획표 화면
+    function renderKingDetail() {
+      const k = VIRTUAL_KINGS.find(k => k.id === state.rankDetail);
+      const st = kingStats(k);
+      $('detail-title').textContent = '';
+      $('detail-title').appendChild(document.createTextNode(`${k.avatar} ${k.name}`));
+      $('detail-title').appendChild(el('span', null, '가상')).className = 'virtual-tag';
+      $('detail-routine-title').textContent = `🗓 ${k.title}`;
+      $('detail-routine').textContent = k.routine;
+      $('detail-summary').textContent = `오늘 인증 ${st.cert}/${st.planned}시간 (실천율 ${st.rate}%)`;
+
+      const ul = $('detail-table');
+      ul.textContent = '';
+      k.plan.slice().sort((a, b) => a[0] - b[0]).forEach(([h, emoji, text, done]) => {
+        const li = el('li');
+        li.className = 'plan-row';
+        li.appendChild(el('span', null, hourLabel(h))).className = 'plan-time';
+        li.appendChild(el('span', null, `${emoji} ${text}`)).className = 'plan-text';
+        li.appendChild(el('span', null, done ? '✓ 완료' : '✗ 미실천')).className = 'plan-status ' + (done ? 'ok' : 'no');
+        ul.appendChild(li);
+      });
+
+      const following = state.following.includes(k.id);
+      const btn = $('detail-follow');
+      btn.textContent = following ? '✔ 팔로우 중 (누르면 해제)' : '⭐ 이 계획표 팔로우';
+      btn.classList.toggle('on', following);
+    }
+
+    // ===== 로그: 일상사진 방 =====
+    function ensureRoom() {
+      if (state.rooms.length === 0) state.rooms.push({ id: makeId(), name: '나의 일상', code: makeCode(), members: [] });
+    }
+    function addRoom(name) {
+      name = name.trim();
+      if (!name) return false;
+      if (state.rooms.some(r => r.name === name)) { alert('같은 이름의 방이 이미 있어요.'); return false; }
+      state.rooms.push({ id: makeId(), name, code: makeCode(), members: [] });
+      commit();
+      return true;
+    }
+    function deleteRoom(id) {
+      const room = state.rooms.find(r => r.id === id);
+      if (!room) return;
+      const n = state.posts.filter(p => p.roomId === id).length;
+      if (!confirm(`"${room.name}" 방을 삭제할까요?${n ? `\n사진 ${n}장도 함께 삭제됩니다.` : ''}`)) return;
+      state.rooms = state.rooms.filter(r => r.id !== id);
+      state.posts = state.posts.filter(p => p.roomId !== id);
+      state.openRoom = null;
+      commit();
+    }
+    function deletePost(id) {
+      if (!confirm('이 사진을 삭제할까요?')) return;
+      state.posts = state.posts.filter(p => p.id !== id);
+      commit();
+    }
+    function timeText(ts) {
+      return new Date(ts).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+    function roomPosts(id) {
+      return state.posts.filter(p => p.roomId === id).sort((a, b) => b.ts - a.ts);
+    }
+
+    // 방 인원·초대 코드 (서버 연결 전: 이름만 기록)
+    let memberRoomId = null;
+    function openMembers(id) {
+      memberRoomId = id;
+      renderMemberModal();
+      $('member-modal').hidden = false;
+      $('member-input').value = '';
+      $('member-input').focus();
+    }
+    function closeMembers() {
+      memberRoomId = null;
+      $('member-modal').hidden = true;
+    }
+    function addMember(name) {
+      const room = state.rooms.find(r => r.id === memberRoomId);
+      name = name.trim();
+      if (!room || !name) return false;
+      if (name === '나' || room.members.includes(name)) { alert('이미 방에 있는 이름이에요.'); return false; }
+      if (1 + room.members.length >= MAX_MEMBERS) { alert(`방은 최대 ${MAX_MEMBERS}명까지예요.`); return false; }
+      room.members.push(name);
+      commit();
+      renderMemberModal();
+      return true;
+    }
+    function removeMember(name) {
+      const room = state.rooms.find(r => r.id === memberRoomId);
+      if (!room) return;
+      room.members = room.members.filter(m => m !== name);
+      commit();
+      renderMemberModal();
+    }
+    async function copyInviteCode() {
+      const room = state.rooms.find(r => r.id === memberRoomId);
+      if (!room) return;
+      const btn = $('invite-copy');
+      try {
+        await navigator.clipboard.writeText(room.code);
+        btn.textContent = '복사됨 ✓';
+      } catch (e) {
+        btn.textContent = '코드를 직접 복사하세요';   // 복사가 막힌 환경: 코드는 화면에 보인다
+      }
+      setTimeout(() => { btn.textContent = '코드 복사'; }, 1800);
+    }
+    // 코드로 방 참여 (서버 연결 전: 같은 코드의 방을 내 기기에 만든다)
+    function joinByCode(raw) {
+      const code = raw.replace(/\s/g, '').toUpperCase();
+      if (!/^[A-Z0-9]{6}$/.test(code)) { alert('초대 코드는 영문·숫자 6자리예요.'); return false; }
+      const mine = state.rooms.find(r => r.code === code);
+      if (mine) {
+        alert(`이미 있는 방이에요: ${mine.name}`);
+        state.openRoom = mine.id;
+        render();
+        return true;
+      }
+      const room = { id: makeId(), name: `초대받은 방 ${code}`, code, members: [] };
+      state.rooms.push(room);
+      state.openRoom = room.id;
+      commit();
+      return true;
+    }
+    function renderMemberModal() {
+      const room = state.rooms.find(r => r.id === memberRoomId);
+      if (!room) return;
+      $('invite-code').textContent = room.code;
+      $('member-title').textContent = `👥 ${room.name} (${1 + room.members.length}/${MAX_MEMBERS}명)`;
+      const list = $('member-list');
+      list.textContent = '';
+      const me = el('li');
+      me.className = 'member-row';
+      me.appendChild(el('span', null, `${state.nickname || '나'} (나)`));
+      list.appendChild(me);
+      room.members.forEach(m => {
+        const li = el('li');
+        li.className = 'member-row';
+        li.appendChild(el('span', null, m));
+        const del = el('button', { type: 'button' }, '내보내기');
+        del.addEventListener('click', () => removeMember(m));
+        li.appendChild(del);
+        list.appendChild(li);
+      });
+    }
+    function renderRoomMembers(room) {
+      const box = $('room-members');
+      box.textContent = '';
+      box.appendChild(el('span', null, `👥 ${1 + room.members.length}/${MAX_MEMBERS}명`));
+      [state.nickname || '나'].concat(room.members).forEach((m, i) => {
+        box.appendChild(el('span', null, i === 0 ? `${m} (나)` : m)).className = 'member-chip';
+      });
+    }
+
+    // 카메라 버튼: 카메라(사진 선택창)를 열고, 찍은 사진을 올릴 방을 고른다
+    function openCamera() {
+      $('camera-input').value = '';
+      $('camera-input').click();
+    }
+    async function onCameraPhoto(file) {
+      if (!file) return;
+      try {
+        state.draftPhoto = await resizePhoto(file);
+      } catch (e) {
+        alert(e.message || '사진을 처리하지 못했어요.');
+        return;
+      }
+      ensureRoom();
+      const sel = $('post-room');
+      sel.textContent = '';
+      state.rooms.forEach(r => sel.appendChild(el('option', { value: r.id }, r.name)));
+      if (state.openRoom && state.rooms.some(r => r.id === state.openRoom)) sel.value = state.openRoom;
+      $('post-preview').src = state.draftPhoto;
+      $('post-caption').value = '';
+      $('post-modal').hidden = false;
+    }
+    function closePostModal() {
+      $('post-modal').hidden = true;
+      state.draftPhoto = '';
+    }
+    function submitPost() {
+      const roomId = $('post-room').value;
+      if (!state.draftPhoto || !state.rooms.some(r => r.id === roomId)) return;
+      const post = { id: makeId(), roomId, photo: state.draftPhoto, caption: $('post-caption').value.trim(), ts: Date.now() };
+      state.posts.push(post);
+      if (!storage.save()) {
+        state.posts.pop();
+        alert('저장 공간이 부족해서 사진을 저장하지 못했어요. 오래된 사진을 삭제해 주세요.');
+        return;
+      }
+      closePostModal();
+      state.view = 'log';
+      state.openRoom = roomId;
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function iconButton(emoji, label, onClick) {
+      const b = el('button', { type: 'button', title: label }, emoji);
+      b.className = 'icon-btn';
+      b.setAttribute('aria-label', label);
+      b.addEventListener('click', e => { e.stopPropagation(); onClick(); });
+      return b;
+    }
+
+    function renderLog() {
+      if (state.openRoom && !state.rooms.some(r => r.id === state.openRoom)) state.openRoom = null;
+      $('room-list-section').hidden = !!state.openRoom;
+      $('room-detail-section').hidden = !state.openRoom;
+
+      if (!state.openRoom) {
+        const list = $('room-list');
+        list.textContent = '';
+        if (state.rooms.length === 0) {
+          const li = el('li', null, '아직 방이 없어요. 위에서 만들거나 📷 카메라로 사진을 찍어 보세요.');
+          li.className = 'empty';
+          list.appendChild(li);
+        }
+        state.rooms.forEach(r => {
+          const posts = roomPosts(r.id);
+          const li = el('li');
+          li.className = 'room-card';
+          li.tabIndex = 0;
+          li.setAttribute('role', 'button');
+          if (posts[0]) li.appendChild(el('img', { src: posts[0].photo, alt: '' })).className = 'room-thumb';
+          else li.appendChild(el('span', null, '🖼')).className = 'room-thumb';
+
+          const info = el('div');
+          info.className = 'room-info';
+          const titleRow = el('div');
+          titleRow.className = 'room-title-row';
+          titleRow.appendChild(el('span', null, r.name)).className = 'room-name';
+          // 방 제목 오른쪽: 이모지 버튼만 (인원 추가 · 초대 코드 · 방 삭제)
+          const icons = el('span');
+          icons.className = 'room-icons';
+          icons.appendChild(iconButton('👥', '인원 추가', () => openMembers(r.id)));
+          icons.appendChild(iconButton('🔗', '초대 코드', () => openMembers(r.id)));
+          icons.appendChild(iconButton('🗑', '방 삭제', () => deleteRoom(r.id)));
+          titleRow.appendChild(icons);
+          info.appendChild(titleRow);
+          info.appendChild(el('div', null, `👥 ${1 + r.members.length}/${MAX_MEMBERS}명 · ` + (posts.length
+            ? `사진 ${posts.length}장 · 최근 ${timeText(posts[0].ts)}` : '아직 사진이 없어요'))).className = 'room-meta';
+          li.appendChild(info);
+
+          const open = () => { state.openRoom = r.id; render(); };
+          li.addEventListener('click', open);
+          li.addEventListener('keydown', e => { if (e.target === li && e.key === 'Enter') open(); });
+          list.appendChild(li);
+        });
+        return;
+      }
+
+      const room = state.rooms.find(r => r.id === state.openRoom);
+      $('room-title').textContent = room.name;
+      renderRoomMembers(room);
+      const list = $('post-list');
+      list.textContent = '';
+      const posts = roomPosts(room.id);
+      if (posts.length === 0) {
+        const li = el('li', null, '아직 사진이 없어요. 아래 📷 카메라로 오늘의 일상을 남겨 보세요.');
+        li.className = 'empty';
+        list.appendChild(li);
+      }
+      posts.forEach(p => {
+        const li = el('li');
+        li.className = 'post';
+        const img = el('img', { src: p.photo, alt: p.caption || '일상 사진' });
+        img.addEventListener('click', () => openPhoto(p.photo));
+        li.appendChild(img);
+        const body = el('div');
+        body.className = 'post-body';
+        const text = el('div');
+        text.className = 'post-caption';
+        if (p.caption) text.appendChild(el('div', null, p.caption));
+        text.appendChild(el('div', null, timeText(p.ts))).className = 'post-time';
+        body.appendChild(text);
+        const del = el('button', { type: 'button' }, '삭제');
+        del.className = 'post-delete';
+        del.addEventListener('click', () => deletePost(p.id));
+        body.appendChild(del);
+        li.appendChild(body);
+        list.appendChild(li);
       });
     }
 
@@ -810,23 +1496,71 @@
     $('category-form').addEventListener('submit', e => {
       e.preventDefault();
       const input = $('category-input');
-      if (addCategory(input.value)) input.value = '';
-      input.focus();
+      if (addCategory(input.value, $('category-emoji').value)) {
+        input.value = '';
+        $('category-emoji').selectedIndex = state.categories.length % EMOJIS.length;  // 다음 이모지 추천
+      }
+    });
+    $('slot-toggle').addEventListener('click', () => {
+      state.showSlotForm = !state.showSlotForm;
+      if (state.showSlotForm) $('slot-hour').value = String(new Date().getHours());
+      render();
+      if (state.showSlotForm) $('slot-text').focus();
+    });
+    $('slot-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const text = $('slot-text');
+      if (addSlot(Number($('slot-hour').value), text.value, $('slot-category').value, $('slot-emoji').value)) {
+        text.value = '';
+        $('slot-emoji').value = '';
+      }
     });
     $('nickname-form').addEventListener('submit', e => {
       e.preventDefault();
       setNickname($('nickname-input').value);
     });
-    $('nav-plan').addEventListener('click', () => { state.view = 'plan'; render(); });
-    $('nav-rank').addEventListener('click', () => { state.view = 'rank'; render(); window.scrollTo(0, 0); });
+    $('room-form').addEventListener('submit', e => {
+      e.preventDefault();
+      if (addRoom($('room-input').value)) $('room-input').value = '';
+    });
+    $('join-form').addEventListener('submit', e => {
+      e.preventDefault();
+      if (joinByCode($('join-input').value)) $('join-input').value = '';
+    });
+    $('room-back').addEventListener('click', () => { state.openRoom = null; render(); });
+    $('room-delete').addEventListener('click', () => deleteRoom(state.openRoom));
+    $('room-members-btn').addEventListener('click', () => openMembers(state.openRoom));
+    $('room-code-btn').addEventListener('click', () => openMembers(state.openRoom));
+    $('member-form').addEventListener('submit', e => {
+      e.preventDefault();
+      if (addMember($('member-input').value)) $('member-input').value = '';
+      $('member-input').focus();
+    });
+    $('member-close').addEventListener('click', closeMembers);
+    $('invite-copy').addEventListener('click', copyInviteCode);
+
+    $('detail-back').addEventListener('click', () => { state.rankDetail = null; render(); window.scrollTo(0, 0); });
+    $('detail-follow').addEventListener('click', () => toggleFollow(state.rankDetail));
+
+    $('btn-plan').addEventListener('click', () => { state.view = 'plan'; render(); window.scrollTo(0, 0); });
+    $('nav-rank').addEventListener('click', () => { state.view = 'rank'; state.rankDetail = null; render(); window.scrollTo(0, 0); });
+    $('btn-log').addEventListener('click', () => { state.view = 'log'; state.openRoom = null; render(); window.scrollTo(0, 0); });
+    $('btn-camera').addEventListener('click', openCamera);
+    $('camera-input').addEventListener('change', e => onCameraPhoto(e.target.files[0]));
+    $('post-form').addEventListener('submit', e => { e.preventDefault(); submitPost(); });
+    $('post-cancel').addEventListener('click', closePostModal);
     $('photo-input').addEventListener('change', e => finishCertify(e.target.files[0]));
     $('photo-modal').addEventListener('click', () => { $('photo-modal').hidden = true; });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') $('photo-modal').hidden = true; });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { $('photo-modal').hidden = true; closeMembers(); }
+    });
     // 자정을 넘겨 켜 둔 화면이 다시 보이면 오늘 날짜로 새로 그린다
     document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
 
     // ===== 시작 =====
+    fillEmojiSelects();
     storage.load();
+    ensureRoom();
     render();
   </script>
 </body>
