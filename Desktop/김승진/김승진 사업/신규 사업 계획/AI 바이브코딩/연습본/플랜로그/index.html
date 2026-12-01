@@ -3,49 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0E0F10">
   <title>플랜로그</title>
   <style>
+    /* 디자인: 치지직 디자인 시스템(chzzk.md, 다크 테마)을 따른다.
+       다크 캔버스 + 네온 그린 강조 + 알약 버튼 + 8~12px 둥근 면. 깊이는 그림자가 아니라 면의 명도 차로 표현. */
     :root {
-      --bg: #f3f4f8;
-      --card: #ffffff;
-      --text: #222;
-      --muted: #8a8f9c;
-      --line: #e3e6ee;
-      --accent: #5b6cf0;
-      --gold: #f5b301;
+      color-scheme: dark;
+      /* 배경·표면 */
+      --bg: #0E0F10;            /* dark-bg-weak */
+      --bar: #141517;           /* dark-bg-base */
+      --card: #1C1D1F;         /* dark-surface-weaker */
+      --card-in: #202224;      /* dark-surface-weak */
+      --sec: #2E3033;          /* dark-surface-base: 보조 버튼·입력 */
+      --sec-hover: #393C40;
+      --strong: #4D4D4D;       /* dark-surface-strong */
+      /* 글자 */
+      --text: #FFFFFF;          /* dark-text-primary */
+      --text2: #DFE2EA;        /* dark-text-secondary */
+      --muted: #9DA5B6;        /* dark-text-tertiary */
+      --weak: #697183;         /* dark-text-weak */
+      /* 선 */
+      --line: #2E3033;         /* dark-border-weak */
+      --line2: #4D4D4D;        /* dark-border-base */
+      /* 브랜드 */
+      --neon: #00FFA3;          /* brand-neon */
+      --neon2: #00E693;        /* dark-brand-stronger */
+      --neon-base: #009962;    /* 포커스 테두리 */
+      --neon-weak: #11382C;    /* dark-brand-weaker */
+      --neon-weakest: #003321; /* dark-brand-weakest */
+      /* 기능색 */
+      --live: #E02020;
+      --violet: #4E41DB;
+      --amber: #CF9A12;
+      --danger-text: #FF6B6B;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      color: var(--text2);
+      font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Helvetica Neue", Helvetica, NanumGothic, "Malgun Gothic", sans-serif;
+      letter-spacing: -0.3px;
       line-height: 1.5;
     }
+    body, input, textarea, select, button { font-family: inherit; letter-spacing: inherit; }
+    :focus-visible { outline: 2px solid var(--neon-base); outline-offset: 2px; }
     #app { max-width: 560px; margin: 0 auto; padding: 16px 12px 96px; }
-    h1 { margin: 0; font-size: 1.6rem; }
-    h2 { margin: 0 0 10px; font-size: 1.1rem; }
+    h1 { margin: 0; font-size: 1.6rem; font-weight: 800; color: var(--text); }
+    h2 { margin: 0 0 10px; font-size: 1.1rem; font-weight: 700; color: var(--text); }
     [hidden] { display: none !important; }
 
     /* 카드 */
     section {
       background: var(--card);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 14px;
       margin-bottom: 12px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, .06);
     }
     .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-    .sec-head h2 { margin: 0; }
+    .sec-head h2 { margin: 0; white-space: nowrap; }
+    .sec-head .mini { white-space: nowrap; }
 
     /* 상단: 제목(왼쪽) + 랭킹 버튼(오른쪽) */
     #app-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 14px; }
     #nav-rank {
-      min-height: 40px; padding: 0 14px;
-      background: #fff6d6; color: #5c4400; font-weight: 700;
-      border: 2px solid var(--gold);
+      min-height: 38px; padding: 0 14px;
+      background: transparent; color: var(--neon); font-weight: 700;
+      border: 1px solid var(--neon-base);
     }
-    #nav-rank.active { background: var(--gold); color: #3a2c00; }
+    #nav-rank.active { background: var(--neon); color: var(--bg); border-color: var(--neon); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    #nav-settings {
+      width: 38px; min-height: 38px; height: 38px; padding: 0;
+      background: var(--sec); color: var(--text2); font-size: 1.1rem; border-radius: 50%;
+    }
+    #nav-settings:hover { background: var(--sec-hover); filter: none; }
+
+    /* 설정 창 */
+    .set-group { margin-bottom: 16px; }
+    .set-group > label, .set-label { display: block; margin-bottom: 6px; font-weight: 600; color: var(--text); }
+    .set-switch { display: flex !important; align-items: center; gap: 10px; cursor: pointer; }
+    .set-switch input { width: 22px; height: 22px; accent-color: var(--neon); flex: none; }
+    #set-usage { color: var(--muted); font-size: .9rem; }
+    #set-reset { width: 100%; background: var(--sec); color: var(--danger-text); }
+    #set-reset:hover { background: var(--sec-hover); filter: none; }
 
     /* 폼 / 버튼 공통 */
     form { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -53,168 +95,194 @@
       flex: 1 1 140px;
       min-width: 0;
       height: 44px;
-      padding: 0 12px;
+      padding: 0 14px;
       font-size: 1rem;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #fff;
-      color: var(--text);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: var(--sec);
+      color: var(--text2);
     }
+    input::placeholder { color: var(--weak); }
     select { flex: 0 1 120px; }
-    input[type="text"]:focus, select:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    input[type="text"]:focus, select:focus { outline: none; border-color: var(--neon-base); }
+    /* 기본 버튼 = 1차 버튼: 네온 면 + 어두운 글자, 알약 */
     button {
       min-height: 44px;
-      padding: 0 14px;
+      padding: 0 18px;
       font-size: .95rem;
+      font-weight: 600;
       border: none;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #fff;
+      border-radius: 9999px;
+      background: var(--neon);
+      color: var(--bg);
       cursor: pointer;
     }
-    button:hover { filter: brightness(1.08); }
-    button:disabled { background: #cfd3de; color: #fff; cursor: not-allowed; filter: none; }
-    .mini { min-height: 34px; padding: 0 12px; font-size: .85rem; }
-    .empty { text-align: center; color: var(--muted); padding: 16px 0; }
+    button:hover { filter: brightness(.93); }
+    button:disabled { background: var(--sec); color: var(--weak); cursor: not-allowed; filter: none; }
+    .mini { min-height: 34px; padding: 0 14px; font-size: .85rem; }
+    .empty { text-align: center; color: var(--weak); padding: 16px 0; }
     .note { margin: 10px 0 0; color: var(--muted); font-size: .85rem; }
+    .note b { color: var(--text2); }
+
+    /* 보조 버튼 (secondary): 어두운 면 + 밝은 글자 */
+    #cal-toggle, .cal-head button, #go-today, .detail-head button, .room-head .back,
+    .modal-actions .cancel, .filter-btn, .category-delete, #detail-follow.on {
+      background: var(--sec); color: var(--text2);
+    }
+    #cal-toggle:hover, .cal-head button:hover, #go-today:hover, .detail-head button:hover, .room-head .back:hover,
+    .modal-actions .cancel:hover, .filter-btn:hover, .category-delete:hover, #detail-follow.on:hover { background: var(--sec-hover); filter: none; }
 
     /* ===== 플랜: 시간 설정 ===== */
-    #date-label { margin: 0 0 4px; color: var(--muted); font-size: .9rem; }
-    #slot-summary { margin: 0 0 10px; font-weight: 700; }
-    #slot-form { margin: 0 0 10px; padding: 10px; background: #f4f5ff; border-radius: 12px; }
-    #slot-form select { flex: 1 1 90px; height: 40px; }
+    #date-label { margin: 0; color: var(--muted); font-size: .9rem; }
+    #slot-summary { margin: 0 0 10px; font-weight: 700; color: var(--text); }
+    #slot-form, #category-form { margin: 0 0 10px; padding: 10px; background: var(--card-in); border-radius: 12px; }
+    #slot-form select { flex: 1 1 90px; height: 40px; background: var(--sec); }
     #slot-form input[type="text"] { flex: 1 1 100%; height: 40px; }
     #slot-form button { flex: 1 1 100%; }
     #timetable { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
     .slot {
       display: flex; flex-direction: column; gap: 6px;
       padding: 8px 10px;
-      border: 1px solid var(--line);
-      border-left: 6px solid var(--c, var(--line));
-      border-radius: 10px;
-      background: #fff;
+      background: var(--card-in);
+      border-left: 4px solid var(--c, var(--line2));
+      border-radius: 8px;
     }
-    .slot.now { box-shadow: 0 0 0 2px rgba(91, 108, 240, .35); }
-    .slot.certified { background: #f1faf3; }
+    .slot.now { box-shadow: inset 0 0 0 1.5px var(--neon-base); }
+    .slot.certified { background: var(--neon-weakest); }
     .slot-row { display: flex; align-items: center; gap: 8px; }
     .slot-time { flex: none; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
     .slot-emoji { flex: none; font-size: 1.2rem; }
-    .slot-cat { flex: none; padding: 1px 8px; border-radius: 999px; font-size: .75rem; color: #fff; background: var(--c); }
-    .slot-del { margin-left: auto; min-height: 30px; padding: 0 8px; background: transparent; color: var(--muted); }
-    .slot-del:hover { color: #c33; }
+    .slot-cat { flex: none; padding: 1px 8px; border-radius: 4px; font-size: .75rem; font-weight: 700; color: var(--bg); background: var(--c); }
+    .slot-del { margin-left: auto; min-height: 30px; padding: 0 8px; background: transparent; color: var(--weak); }
+    .slot-del:hover { color: var(--danger-text); filter: none; }
     .slot-input { flex: 1 1 0; height: 38px; font-size: .95rem; }
-    .slot-cam, .slot-undo { flex: none; min-height: 38px; padding: 0 10px; font-size: .85rem; }
-    .slot-undo { background: #f1f2f6; color: #c33; }
+    .slot-cam, .slot-undo { flex: none; min-height: 38px; padding: 0 12px; font-size: .85rem; }
+    .slot-undo { background: var(--sec); color: var(--danger-text); }
     .slot-photo {
       flex: none; width: 38px; height: 38px;
       object-fit: cover; border-radius: 8px; cursor: zoom-in;
-      border: 1px solid var(--line);
     }
 
+    /* ===== 플랜: 달력 ===== */
+    .sec-actions { display: flex; gap: 6px; }
+    .date-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    #calendar { margin: 8px 0 12px; padding: 10px; background: var(--card-in); border-radius: 12px; }
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; color: var(--text); }
+    .cal-head button { min-height: 34px; padding: 0 14px; }
+    #cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-wd { text-align: center; font-size: .75rem; color: var(--weak); }
+    .cal-day {
+      position: relative; min-height: 40px; padding: 0;
+      background: var(--sec); color: var(--text2); border-radius: 8px; font-size: .9rem; font-weight: 500;
+    }
+    .cal-day.past { opacity: .55; }
+    .cal-day.today { box-shadow: inset 0 0 0 1.5px var(--neon-base); }
+    .cal-day.selected { background: var(--neon); color: var(--bg); opacity: 1; }
+    .cal-dot { position: absolute; bottom: 4px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--amber); }
+
     /* ===== 플랜: 할 일 + 카테고리 ===== */
-    #progress-total { margin: 0 0 6px; font-size: 1.2rem; font-weight: 700; }
-    #progress-bar { height: 10px; background: #eceef5; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
-    #progress-fill { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+    #progress-total { margin: 0 0 6px; font-size: 1.2rem; font-weight: 700; color: var(--text); }
+    #progress-bar { height: 8px; background: var(--sec); border-radius: 9999px; overflow: hidden; margin-bottom: 12px; }
+    #progress-fill { height: 100%; width: 0; background: var(--neon); transition: width .2s; }
     #category-filter { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    #category-empty { margin: 0 0 10px; color: var(--muted); font-size: .85rem; }
-    #category-form { margin-bottom: 10px; padding: 10px; background: #f4f5ff; border-radius: 12px; }
+    #category-empty { margin: 0 0 10px; color: var(--weak); font-size: .85rem; }
     #category-form select { flex: 0 0 70px; height: 40px; }
     #category-form input[type="text"] { height: 40px; }
-    .filter-btn {
-      min-height: 38px;
-      background: #eef0f6;
-      color: var(--text);
-      border: 2px solid transparent;
-    }
+    .filter-btn { min-height: 36px; font-weight: 600; border: 1.5px solid transparent; }
     .filter-btn[style*="--c"] { border-color: var(--c); }
-    .filter-btn.active { background: var(--c, var(--accent)); color: #fff; border-color: var(--c, var(--accent)); }
-    .chip-add { min-height: 38px; background: #fff; color: var(--accent); border: 2px dashed var(--accent); }
+    .filter-btn.active { background: var(--c, var(--neon)); color: var(--bg); border-color: var(--c, var(--neon)); }
+    .filter-btn.active:hover { background: var(--c, var(--neon)); filter: brightness(.93); }
+    .chip-add { min-height: 36px; background: transparent; color: var(--neon); border: 1.5px dashed var(--neon-base); }
     .category-chip { display: inline-flex; align-items: center; }
-    .category-chip .filter-btn { border-radius: 10px 0 0 10px; }
+    .category-chip .filter-btn { border-radius: 9999px 0 0 9999px; padding-right: 12px; }
     .category-delete {
-      min-width: 34px; min-height: 38px; padding: 0;
-      background: #eef0f6; color: var(--muted);
-      border-radius: 0 10px 10px 0;
+      min-width: 32px; min-height: 36px; padding: 0 10px 0 6px;
+      color: var(--weak);
+      border-radius: 0 9999px 9999px 0;
     }
-    .category-delete:hover { color: #d33; filter: none; }
+    .category-delete:hover { color: var(--danger-text); }
     #todo-form { margin-bottom: 12px; }
     #todo-form select { flex: 0 1 130px; }
     #todo-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
     .todo-item {
       display: flex; align-items: center; gap: 10px;
       padding: 10px 10px 10px 12px;
-      border: 1px solid var(--line);
-      border-left: 6px solid var(--c);
-      border-radius: 10px;
-      background: #fff;
+      background: var(--card-in);
+      border-left: 4px solid var(--c);
+      border-radius: 8px;
     }
     .todo-item input[type="checkbox"] { width: 22px; height: 22px; flex: none; accent-color: var(--c); cursor: pointer; }
     .todo-emoji { flex: none; font-size: 1.2rem; }
-    .todo-text { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: text; }
-    .todo-text.done { text-decoration: line-through; color: var(--muted); }
+    .todo-text { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: text; color: var(--text2); }
+    .todo-text.done { text-decoration: line-through; color: var(--weak); }
     .todo-edit { flex: 1; height: 36px; }
-    .todo-delete { flex: none; min-height: 36px; padding: 0 10px; background: #f1f2f6; color: #c33; font-size: .85rem; }
+    .todo-delete { flex: none; min-height: 34px; padding: 0 12px; background: var(--sec); color: var(--danger-text); font-size: .85rem; }
+    .todo-delete:hover { background: var(--sec-hover); filter: none; }
 
     /* ===== 사진 크게 보기 / 올리기 창 ===== */
     #photo-modal {
       position: fixed; inset: 0; z-index: 10;
       display: flex; align-items: center; justify-content: center;
-      background: rgba(0, 0, 0, .8);
+      background: rgba(0, 0, 0, .85);
       padding: 16px;
     }
-    #photo-modal img { max-width: 100%; max-height: 100%; border-radius: 10px; }
-    #post-modal, #member-modal {
+    #photo-modal img { max-width: 100%; max-height: 100%; border-radius: 12px; }
+    #post-modal, #member-modal, #settings-modal {
       position: fixed; inset: 0; z-index: 11;
       display: flex; align-items: center; justify-content: center;
-      background: rgba(0, 0, 0, .6); padding: 16px;
+      background: rgba(0, 0, 0, .7); padding: 16px;
     }
     .modal-card {
       width: 100%; max-width: 420px; max-height: 100%; overflow: auto;
-      background: var(--card); border-radius: 14px; padding: 14px;
+      background: var(--card); border-radius: 12px; padding: 16px;
+      box-shadow: 0 6px 18px 6px rgba(0, 0, 0, .2), 0 6px 6px 0 rgba(0, 0, 0, .3);
     }
-    .modal-card img { display: block; width: 100%; max-height: 50vh; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
+    .modal-card img { display: block; width: 100%; max-height: 50vh; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
     .modal-card form { flex-direction: column; }
     .modal-card input[type="text"], .modal-card select { flex: none; width: 100%; }
     .modal-actions { display: flex; gap: 8px; }
     .modal-actions button { flex: 1; }
-    .modal-actions .cancel { background: #eef0f6; color: var(--text); }
 
     /* ===== 랭킹 ===== */
+    #rank-tabs { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 10px; padding-bottom: 4px; scrollbar-width: none; }
+    #rank-tabs::-webkit-scrollbar { display: none; }
+    #rank-tabs .filter-btn { flex: none; white-space: nowrap; }
     #king-banner {
-      text-align: center; font-size: 1.1rem; font-weight: 700;
+      text-align: center; font-size: 1.1rem; font-weight: 800;
       padding: 14px; border-radius: 12px;
-      background: #fff6d6; color: #5c4400;
+      background: var(--neon-weakest); color: var(--neon);
       margin: 0 0 12px;
     }
     .rank-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
     .rank-item {
       display: flex; align-items: center; gap: 10px;
       padding: 10px 12px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
+      background: var(--card-in);
+      border-radius: 8px;
     }
     .rank-item.link { cursor: pointer; }
-    .rank-item.link:hover { background: #f8f9fd; }
-    .rank-item.first { border-color: var(--gold); background: #fffbea; }
-    .rank-no { flex: none; width: 34px; text-align: center; font-weight: 700; font-size: 1.1rem; }
-    .rank-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+    .rank-item.link:hover { background: var(--sec); }
+    .rank-item.first { background: var(--neon-weak); box-shadow: inset 0 0 0 1px var(--neon-base); }
+    .rank-no { flex: none; width: 34px; text-align: center; font-weight: 800; font-size: 1.1rem; color: var(--text); }
+    .rank-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; color: var(--text); }
     .rank-score { flex: none; font-size: .85rem; color: var(--muted); text-align: right; white-space: pre-line; }
-    .virtual-tag { margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: #e6e9f5; color: var(--muted); font-size: .65rem; font-weight: 400; vertical-align: middle; }
+    .virtual-tag { margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: var(--violet); color: #fff; font-size: .65rem; font-weight: 700; vertical-align: middle; }
     #nickname-form input { height: 40px; }
     .detail-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
     .detail-head h2 { flex: 1; margin: 0; overflow-wrap: anywhere; }
-    .detail-head button { min-height: 40px; background: #eef0f6; color: var(--text); }
-    .routine-box { padding: 10px 12px; margin-bottom: 10px; border-radius: 10px; background: #f4f5ff; font-size: .95rem; }
-    .routine-box b { display: block; margin-bottom: 2px; }
-    .plan-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+    .detail-head button { min-height: 38px; }
+    .routine-box { padding: 12px; margin-bottom: 10px; border-radius: 8px; background: var(--card-in); font-size: .95rem; color: var(--text2); }
+    .routine-box b { display: block; margin-bottom: 2px; color: var(--neon); }
+    #detail-summary { color: var(--muted); }
+    .plan-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--card-in); border-radius: 8px; }
     .plan-time { flex: none; width: 100px; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
     .plan-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
     .plan-status { flex: none; font-weight: 700; }
-    .plan-status.ok { color: #2e9e4f; }
-    .plan-status.no { color: #d33; }
+    .plan-status.ok { color: var(--neon); }
+    .plan-status.no { color: var(--danger-text); }
     #detail-follow { width: 100%; margin-top: 12px; }
-    #detail-follow.on { background: #e6e9f5; color: var(--text); }
-    .unfollow { flex: none; min-height: 32px; padding: 0 10px; background: #f1f2f6; color: #c33; font-size: .8rem; }
+    .unfollow { flex: none; min-height: 32px; padding: 0 12px; background: var(--sec); color: var(--danger-text); font-size: .8rem; }
+    .unfollow:hover { background: var(--sec-hover); filter: none; }
 
     /* ===== 로그: 일상사진 방 ===== */
     #room-form, #join-form { margin-bottom: 8px; }
@@ -222,69 +290,73 @@
     .room-card {
       display: flex; align-items: center; gap: 12px;
       padding: 10px 12px;
-      border: 1px solid var(--line); border-radius: 10px;
-      background: #fff; cursor: pointer;
+      background: var(--card-in); border-radius: 8px;
+      cursor: pointer;
     }
-    .room-card:hover { background: #f8f9fd; }
+    .room-card:hover { background: var(--sec); }
     .room-thumb {
-      flex: none; width: 52px; height: 52px; border-radius: 10px;
-      object-fit: cover; background: #eef0f6;
+      flex: none; width: 52px; height: 52px; border-radius: 8px;
+      object-fit: cover; background: var(--sec);
       display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
     }
     .room-info { flex: 1; min-width: 0; }
     .room-title-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .room-name { font-weight: 700; overflow-wrap: anywhere; }
+    .room-name { font-weight: 700; overflow-wrap: anywhere; color: var(--text); }
     .room-meta { font-size: .85rem; color: var(--muted); }
     .room-icons { display: flex; flex: none; gap: 2px; }
-    .icon-btn { width: 34px; min-height: 34px; padding: 0; font-size: 1.1rem; background: transparent; color: var(--text); }
-    .icon-btn:hover { background: #eef0f6; filter: none; }
+    .icon-btn { width: 34px; min-height: 34px; padding: 0; font-size: 1.1rem; background: transparent; color: var(--text2); border-radius: 6px; }
+    .icon-btn:hover { background: var(--sec-hover); filter: none; }
     .room-head { display: flex; align-items: center; gap: 4px; margin-bottom: 10px; }
     .room-head h2 { flex: 1; margin: 0 0 0 6px; overflow-wrap: anywhere; }
-    .room-head .back { min-height: 40px; background: #eef0f6; color: var(--text); }
-    .members { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; }
-    .member-chip { padding: 3px 10px; border-radius: 999px; background: #eef0f6; font-size: .85rem; }
-    .member-row { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; }
+    .room-head .back { min-height: 38px; padding: 0 14px; }
+    .members { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; color: var(--muted); font-size: .9rem; }
+    .member-chip { padding: 3px 10px; border-radius: 9999px; background: var(--sec); color: var(--text2); font-size: .85rem; }
+    .member-row { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--card-in); border-radius: 8px; }
     .member-row span { flex: 1; overflow-wrap: anywhere; }
-    .member-row button { min-height: 32px; padding: 0 10px; background: #f1f2f6; color: #c33; font-size: .85rem; }
+    .member-row button { min-height: 32px; padding: 0 12px; background: var(--sec); color: var(--danger-text); font-size: .85rem; }
     .invite-box {
       display: flex; align-items: center; gap: 8px;
       padding: 10px 12px; margin-bottom: 10px;
-      border: 2px dashed var(--accent); border-radius: 12px; background: #f4f5ff;
+      border: 1.5px dashed var(--neon-base); border-radius: 12px; background: var(--neon-weakest);
     }
     .invite-label { font-size: .85rem; color: var(--muted); }
-    #invite-code { flex: 1; font-size: 1.4rem; font-weight: 800; letter-spacing: .2em; color: var(--accent); }
-    .invite-box button { min-height: 38px; font-size: .85rem; }
-    .post { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+    #invite-code { flex: 1; font-size: 1.4rem; font-weight: 800; letter-spacing: .2em; color: var(--neon); }
+    .invite-box button { min-height: 36px; font-size: .85rem; }
+    .post { background: var(--card-in); border-radius: 12px; overflow: hidden; }
     .post img { display: block; width: 100%; max-height: 420px; object-fit: cover; cursor: zoom-in; }
     .post-body { display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
-    .post-caption { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .post-caption { flex: 1; min-width: 0; overflow-wrap: anywhere; color: var(--text2); }
     .post-time { font-size: .8rem; color: var(--muted); }
-    .post-delete { flex: none; min-height: 34px; padding: 0 10px; font-size: .85rem; background: #f1f2f6; color: #c33; }
+    .post-delete { flex: none; min-height: 34px; padding: 0 12px; font-size: .85rem; background: var(--sec); color: var(--danger-text); }
+    .post-delete:hover { background: var(--sec-hover); filter: none; }
 
     /* ===== 하단 바: 플랜(네모) · 카메라(원형) · 로그(네모) ===== */
     #bottom-bar {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
-      display: flex; justify-content: center; align-items: center; gap: 6px;
+      display: flex; justify-content: center; align-items: center; gap: 0;
       padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-      background: var(--card);
+      background: var(--bar);
       border-top: 1px solid var(--line);
-      box-shadow: 0 -2px 8px rgba(0, 0, 0, .06);
     }
     #bottom-bar .bar-btn {
-      width: 76px; height: 56px; padding: 0;
+      flex: 1 1 0; max-width: 280px; height: 56px; padding: 0;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      background: #e6e9f5; color: var(--text);
-      font-size: .75rem; line-height: 1.1; border-radius: 12px;
+      background: var(--sec); color: var(--text2);
+      font-size: .75rem; font-weight: 600; line-height: 1.1; border-radius: 12px;
     }
+    #bottom-bar .bar-btn:hover { background: var(--sec-hover); filter: none; }
     #bottom-bar .bar-btn span { font-size: 1.3rem; }
-    #bottom-bar .bar-btn.active { background: var(--accent); color: #fff; }
+    /* 플랜·로그는 양옆으로 펼치고, 안쪽 끝은 가운데 카메라 밑으로 겹친다 (글자는 보이는 쪽 가운데로) */
+    #bottom-bar #btn-plan { padding-right: 30px; }
+    #bottom-bar #btn-log { padding-left: 30px; }
+    #bottom-bar .bar-btn.active { background: var(--neon); color: var(--bg); }
     #bottom-bar #btn-camera {
       width: 68px; height: 68px; min-height: 0; padding: 0;
-      margin-top: -22px;
+      flex: none; margin: -22px -22px 0; position: relative; z-index: 2;
       border-radius: 50%;
-      background: var(--accent); color: #fff;
-      border: 4px solid var(--card);
-      box-shadow: 0 2px 8px rgba(91, 108, 240, .5);
+      background: var(--neon); color: var(--bg);
+      border: 4px solid var(--bar);
+      box-shadow: 0 0 14px rgba(0, 255, 163, .35);
       font-size: 1.8rem;
     }
 
@@ -299,14 +371,17 @@
       .todo-item { flex-wrap: wrap; }
       .todo-text { flex: 1 1 calc(100% - 80px); }
     }
-  </style>
+</style>
 </head>
 <body>
   <main id="app">
 
     <header id="app-header">
       <h1>플랜로그</h1>
-      <button type="button" id="nav-rank" aria-label="랭킹">🏆 랭킹</button>
+      <span class="header-actions">
+        <button type="button" id="nav-settings" aria-label="전체 설정" title="전체 설정">⚙️</button>
+        <button type="button" id="nav-rank" aria-label="랭킹">🏆 랭킹</button>
+      </span>
     </header>
 
     <!-- ===== 플랜 화면 ===== -->
@@ -316,9 +391,23 @@
       <section id="timetable-section" aria-label="시간별 계획">
         <div class="sec-head">
           <h2>시간별 계획·인증</h2>
-          <button type="button" id="slot-toggle" class="mini">＋ 시간 설정</button>
+          <span class="sec-actions">
+            <button type="button" id="cal-toggle" class="mini">📅 달력</button>
+            <button type="button" id="slot-toggle" class="mini">＋ 설정</button>
+          </span>
         </div>
-        <p id="date-label"></p>
+        <div id="calendar" hidden>
+          <div class="cal-head">
+            <button type="button" id="cal-prev" aria-label="이전 달">◀</button>
+            <b id="cal-title"></b>
+            <button type="button" id="cal-next" aria-label="다음 달">▶</button>
+          </div>
+          <div id="cal-grid"></div>
+        </div>
+        <div class="date-row">
+          <p id="date-label"></p>
+          <button type="button" id="go-today" class="mini" hidden>오늘로</button>
+        </div>
         <p id="slot-summary"></p>
         <form id="slot-form" hidden>
           <select id="slot-hour" aria-label="시간"></select>
@@ -360,9 +449,11 @@
       <div id="rank-main">
         <section aria-label="오늘의 실천왕">
           <h2>🏆 오늘의 실천왕</h2>
+          <div id="rank-tabs"></div>
           <p id="king-banner"></p>
           <ol id="today-ranking" class="rank-list"></ol>
-          <p class="note">실천왕을 누르면 그 사람의 루틴과 계획표를 볼 수 있어요. 순위는 오늘 사진으로 인증한 시간 수가 많은 순이고,
+          <p class="note">분야(운동킹, 공부킹 등)는 계획의 이모지·글·시간으로 나눠요(한 계획이 여러 분야에 들어갈 수 있어요).
+            실천왕을 누르면 그 사람의 루틴과 계획표를 볼 수 있어요. 순위는 오늘 사진으로 인증한 시간 수가 많은 순이고,
             같으면 실천율이 높은 쪽이 앞섭니다. <b>가상</b> 표시가 붙은 사람은 예시용 가상 인물이에요(서버 연결 전).</p>
         </section>
 
@@ -459,6 +550,49 @@
     </div>
   </div>
 
+  <!-- 전체 설정 창 -->
+  <div id="settings-modal" hidden>
+    <div class="modal-card">
+      <h2>⚙️ 전체 설정</h2>
+
+      <div class="set-group">
+        <label for="set-name">내 이름</label>
+        <form id="set-name-form">
+          <input id="set-name" type="text" placeholder="랭킹·방에 표시할 이름" maxlength="12">
+          <button type="submit">저장</button>
+        </form>
+      </div>
+
+      <div class="set-group">
+        <label for="set-keep">시간별 인증 사진 보관 기간</label>
+        <select id="set-keep">
+          <option value="3">3일</option>
+          <option value="7">7일</option>
+          <option value="14">14일</option>
+          <option value="30">30일</option>
+        </select>
+        <p class="note">기간이 지난 인증 사진은 자동으로 지워져요. 인증 기록(✅)은 남습니다.</p>
+      </div>
+
+      <div class="set-group">
+        <label class="set-switch"><input type="checkbox" id="set-lock"> 아직 오지 않은 시간은 인증 못 하게 막기</label>
+      </div>
+
+      <div class="set-group">
+        <span class="set-label">저장 공간</span>
+        <div id="set-usage"></div>
+      </div>
+
+      <div class="set-group">
+        <button type="button" id="set-reset">🗑 모든 데이터 초기화</button>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="cancel" id="set-close">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 맨 아래 바: 플랜 / 카메라 / 로그 -->
   <nav id="bottom-bar" aria-label="하단 메뉴">
     <button type="button" id="btn-plan" class="bar-btn"><span>📝</span>플랜</button>
@@ -501,14 +635,19 @@
       rooms: [],
       posts: [],
       following: [],      // 팔로우한 실천왕(가상) id 목록
+      settings: { photoKeepDays: 7, lockFuture: true },   // 전체 설정
       openRoom: null,
       draftPhoto: '',
       filter: 'all',      // 'all' | 카테고리 이름 | UNCATEGORIZED
       editingId: null,
       view: 'plan',       // 'plan' | 'rank' | 'log'
       rankDetail: null,   // 랭킹에서 열어 본 실천왕 id
+      rankCat: 'all',     // 랭킹 분야 (RANK_CATS의 id)
       showCatForm: false,
-      showSlotForm: false
+      showSlotForm: false,
+      selectedDate: null, // 계획을 보고 있는 날짜 'YYYY-MM-DD' (null이면 오늘)
+      showCal: false,
+      calMonth: null      // 달력이 보여 주는 달(그 달 1일의 Date)
     };
 
     const UNCATEGORIZED = '__none__';
@@ -542,6 +681,33 @@
         routine: '아침 명상과 감사일기로 하루를 시작하고, 잠들기 전엔 수면 루틴으로 마음을 가라앉혀요.',
         plan: [[6, '🧘', '명상 15분', 1], [8, '📖', '감사일기', 1], [13, '🚶', '점심 산책', 0], [22, '💤', '수면 루틴', 0]] }
     ];
+    // ===== 랭킹 분야: 모두의 왕, 운동킹, 공부킹 ... =====
+    // 계획 한 칸({ hour, emoji, text, done })이 어느 분야에 속하는지는 이모지·글·시간으로 가른다. 한 칸이 여러 분야에 들어갈 수 있다.
+    const hasWord = (text, words) => words.some(w => text.includes(w));
+    const RANK_CATS = [
+      { id: 'all', label: '👑 모두의 왕', king: '실천왕 (모두의 왕)', match: () => true },
+      { id: 'exercise', label: '💪 운동킹', king: '운동킹',
+        match: it => ['🏃', '💪', '🚶'].includes(it.emoji) || hasWord(it.text, ['운동', '러닝', '헬스', '홈트', '요가', '스트레칭', '조깅', '달리기', '산책', '걷기']) },
+      { id: 'study', label: '📚 공부킹', king: '공부킹',
+        match: it => it.emoji === '📚' || hasWord(it.text, ['공부', '독서', '영어', '수학', '문제', '복습', '독해', '노트']) },
+      { id: 'work', label: '💼 업무킹', king: '업무킹',
+        match: it => ['💼', '💻'].includes(it.emoji) || hasWord(it.text, ['업무', '작업', '코딩', '포트폴리오', '프로젝트', '딥워크']) },
+      { id: 'meal', label: '🍽️ 식단킹', king: '식단킹',
+        match: it => it.emoji === '🍽️' || hasWord(it.text, ['식사', '샐러드', '도시락', '식단']) },
+      { id: 'mind', label: '🧘 마음킹', king: '마음킹',
+        match: it => ['🧘', '💤', '✍️'].includes(it.emoji) || hasWord(it.text, ['명상', '일기', '감사', '수면', '취침']) },
+      { id: 'hobby', label: '🎨 취미킹', king: '취미킹',
+        match: it => ['🎨', '🎵'].includes(it.emoji) || hasWord(it.text, ['스케치', '작곡', '그림', '음악', '취미']) },
+      { id: 'early', label: '🌅 새벽킹', king: '새벽킹', match: it => it.hour <= 7 }
+    ];
+    function itemsStats(items) {
+      const planned = items.length;
+      const cert = items.filter(i => i.done).length;
+      return { planned, cert, rate: percent(cert, planned) };
+    }
+    function kingItems(k) {
+      return k.plan.map(p => ({ hour: p[0], emoji: p[1], text: p[2], done: !!p[3] }));
+    }
     function kingStats(k) {
       const planned = k.plan.length;
       const cert = k.plan.filter(p => p[3]).length;
@@ -568,6 +734,11 @@
               emoji: typeof t.emoji === 'string' ? t.emoji : ''
             }));
           state.nickname = typeof data.nickname === 'string' ? data.nickname : '';
+          const st = data.settings || {};
+          state.settings = {
+            photoKeepDays: [3, 7, 14, 30].includes(st.photoKeepDays) ? st.photoKeepDays : PHOTO_KEEP_DAYS,
+            lockFuture: st.lockFuture !== false
+          };
           state.days = cleanDays(data.days);
           if (Array.isArray(data.following)) {
             state.following = data.following.filter(id => VIRTUAL_KINGS.some(k => k.id === id));
@@ -595,7 +766,7 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
             todos: state.todos, categories: state.categories, days: state.days, nickname: state.nickname,
-            rooms: state.rooms, posts: state.posts, following: state.following
+            rooms: state.rooms, posts: state.posts, following: state.following, settings: state.settings
           }));
           return true;
         } catch (e) {
@@ -610,8 +781,11 @@
       // 예: 로그인, 방 참여, 계획 공유, 인증, 갓생 리스트, 루틴 공유
       // 오늘의 실천왕 후보. 서버 연결 전에는 가상 인물을 보여 준다.
       kings() { return VIRTUAL_KINGS; },
-      todayRanking() {
-        return this.kings().map(k => ({ id: k.id, name: k.name, avatar: k.avatar, virtual: true, ...kingStats(k) }));
+      // cat: 랭킹 분야(RANK_CATS 항목). 그 분야 계획이 있는 사람만 돌려준다.
+      todayRanking(cat = RANK_CATS[0]) {
+        return this.kings()
+          .map(k => ({ id: k.id, name: k.name, avatar: k.avatar, virtual: true, ...itemsStats(kingItems(k).filter(cat.match)) }))
+          .filter(r => r.planned > 0);
       }
     };
 
@@ -664,11 +838,11 @@
     }
 
     // 저장된 days를 안전한 모양으로 정리하고, 오래된 사진은 지운다
-    function cleanDays(raw) {
+    function cleanDays(raw, keepDays = state.settings.photoKeepDays) {
       const out = {};
       if (!raw || typeof raw !== 'object') return out;
       const limit = new Date();
-      limit.setDate(limit.getDate() - PHOTO_KEEP_DAYS);
+      limit.setDate(limit.getDate() - keepDays);
       const limitKey = dateKey(limit);
       Object.keys(raw).forEach(key => {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || !raw[key] || typeof raw[key].slots !== 'object') return;
@@ -684,7 +858,7 @@
             emoji: typeof s.emoji === 'string' ? s.emoji : ''
           };
         }
-        out[key] = { slots };
+        if (Object.keys(slots).length) out[key] = { slots };
       });
       return out;
     }
@@ -693,6 +867,17 @@
     function todaySlots() {
       const key = dateKey();
       if (!state.days[key]) state.days[key] = { slots: {} };
+      return state.days[key].slots;
+    }
+    // 달력에서 고른 날(없으면 오늘)의 시간 칸. 쓰려면 create=true
+    function selectedKey() {
+      return state.selectedDate || dateKey();
+    }
+    function slotsFor(key, create) {
+      if (!state.days[key]) {
+        if (!create) return {};
+        state.days[key] = { slots: {} };
+      }
       return state.days[key].slots;
     }
     function dayStats(day) {
@@ -752,7 +937,7 @@
     function addSlot(hour, text, category, emoji) {
       text = text.trim();
       if (!text) return false;
-      const slots = todaySlots();
+      const slots = slotsFor(selectedKey(), true);
       if (slots[hour]) {
         alert(`${hourLabel(hour)}에는 이미 계획이 있어요. 목록에서 글을 고치거나 삭제한 뒤 다시 설정해 주세요.`);
         return false;
@@ -772,7 +957,7 @@
       commit();
     }
     function deleteSlot(hour) {
-      const slots = todaySlots();
+      const slots = slotsFor(selectedKey(), true);
       if (!slots[hour]) return;
       if (slots[hour].certified && !confirm('인증한 사진도 함께 삭제돼요. 이 시간 계획을 삭제할까요?')) return;
       delete slots[hour];
@@ -806,7 +991,7 @@
     function startCertify(hour) {
       const slot = todaySlots()[hour];
       if (!slot || !slot.text.trim()) { alert('먼저 이 시간의 계획을 적어주세요.'); return; }
-      if (hour > new Date().getHours()) { alert('아직 시작되지 않은 시간이에요.'); return; }
+      if (state.settings.lockFuture && hour > new Date().getHours()) { alert('아직 시작되지 않은 시간이에요.'); return; }
       pendingHour = hour;
       $('photo-input').value = '';
       $('photo-input').click();
@@ -857,6 +1042,56 @@
       window.scrollTo(0, 0);
     }
 
+    // ===== 전체 설정 =====
+    function openSettings() {
+      $('set-name').value = state.nickname;
+      $('set-keep').value = String(state.settings.photoKeepDays);
+      $('set-lock').checked = state.settings.lockFuture;
+      renderSettingsUsage();
+      $('settings-modal').hidden = false;
+    }
+    function closeSettings() {
+      $('settings-modal').hidden = true;
+    }
+    function renderSettingsUsage() {
+      let size = 0;
+      try {
+        size = JSON.stringify({ todos: state.todos, categories: state.categories, days: state.days,
+          rooms: state.rooms, posts: state.posts }).length;
+      } catch (e) { /* 계산 실패 시 0 */ }
+      $('set-usage').textContent = `저장된 데이터 약 ${Math.round(size / 1024)}KB (브라우저 한도 약 5MB)`;
+    }
+    function countPhotos(days) {
+      return Object.values(days).reduce((n, d) => n + Object.values(d.slots).filter(s => s.photo).length, 0);
+    }
+    function setKeepDays(value) {
+      const keep = Number(value);
+      const cleaned = cleanDays(state.days, keep);
+      const removed = countPhotos(state.days) - countPhotos(cleaned);
+      if (removed > 0 && !confirm(`보관 기간을 ${keep}일로 줄이면 인증 사진 ${removed}장이 지워져요. 계속할까요?`)) {
+        $('set-keep').value = String(state.settings.photoKeepDays);
+        return;
+      }
+      state.days = cleaned;
+      state.settings.photoKeepDays = keep;
+      commit();
+      renderSettingsUsage();
+    }
+    function resetAll() {
+      if (!confirm('모든 데이터를 삭제할까요?\n할 일, 카테고리, 시간별 계획, 인증 사진, 일상사진 방이 모두 사라지고 되돌릴 수 없어요.')) return;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* 저장소를 못 쓰는 환경 */ }
+      Object.assign(state, {
+        todos: [], categories: [], days: {}, nickname: '', rooms: [], posts: [], following: [],
+        settings: { photoKeepDays: PHOTO_KEEP_DAYS, lockFuture: true },
+        openRoom: null, filter: 'all', editingId: null, view: 'plan', rankDetail: null,
+        showCatForm: false, showSlotForm: false, selectedDate: null, showCal: false, calMonth: null
+      });
+      ensureRoom();
+      closeSettings();
+      render();
+      window.scrollTo(0, 0);
+    }
+
     function commit() {
       storage.save();
       render();
@@ -872,6 +1107,7 @@
       $('btn-log').classList.toggle('active', state.view === 'log');
 
       renderTimetable();
+      renderCalendar();
       renderProgress();
       renderCategoryFilter();
       renderCategorySelect();
@@ -881,21 +1117,73 @@
     }
 
     function renderSlotSummary() {
-      const { planned, cert, rate } = dayStats({ slots: todaySlots() });
-      $('slot-summary').textContent = planned === 0
-        ? '＋ 시간 설정 버튼으로 원하는 시간대의 계획을 추가해 보세요.'
-        : `오늘 인증 ${cert}/${planned}시간 (${rate}%)`;
+      const key = selectedKey();
+      const today = dateKey();
+      const { planned, cert, rate } = dayStats({ slots: slotsFor(key) });
+      let text;
+      if (key === today) {
+        text = planned === 0
+          ? '＋ 설정 버튼으로 원하는 시간대의 계획을 추가해 보세요.'
+          : `오늘 인증 ${cert}/${planned}시간 (${rate}%)`;
+      } else if (key > today) {
+        text = planned === 0 ? '이 날의 계획을 미리 적어 보세요.' : `미리 계획한 시간 ${planned}개`;
+      } else {
+        text = planned === 0 ? '이 날은 계획이 없어요.' : `인증 ${cert}/${planned}시간 (${rate}%)`;
+      }
+      $('slot-summary').textContent = text;
+    }
+
+    // 달력: 날짜를 누르면 그 날의 계획을 보고(미리) 입력할 수 있다
+    function monthStart(key) {
+      const [y, m] = key.split('-').map(Number);
+      return new Date(y, m - 1, 1);
+    }
+    function renderCalendar() {
+      $('calendar').hidden = !state.showCal;
+      $('cal-toggle').textContent = state.showCal ? '✕ 달력' : '📅 달력';
+      if (!state.showCal) return;
+      if (!state.calMonth) state.calMonth = monthStart(selectedKey());
+      const y = state.calMonth.getFullYear();
+      const m = state.calMonth.getMonth();
+      $('cal-title').textContent = `${y}년 ${m + 1}월`;
+
+      const grid = $('cal-grid');
+      grid.textContent = '';
+      ['일', '월', '화', '수', '목', '금', '토'].forEach(w => grid.appendChild(el('div', null, w)).className = 'cal-wd');
+      for (let i = 0; i < new Date(y, m, 1).getDay(); i++) grid.appendChild(el('span'));
+
+      const today = dateKey();
+      const sel = selectedKey();
+      for (let d = 1; d <= new Date(y, m + 1, 0).getDate(); d++) {
+        const key = `${y}-${pad(m + 1)}-${pad(d)}`;
+        const count = state.days[key] ? Object.keys(state.days[key].slots).length : 0;
+        const btn = el('button', { type: 'button' }, String(d));
+        btn.className = 'cal-day' + (key === today ? ' today' : '') + (key === sel ? ' selected' : '') + (key < today ? ' past' : '');
+        btn.setAttribute('aria-label', `${m + 1}월 ${d}일` + (count ? `, 계획 ${count}개` : ''));
+        if (count) btn.appendChild(el('span')).className = 'cal-dot';
+        btn.addEventListener('click', () => {
+          state.selectedDate = key === today ? null : key;
+          state.showCal = false;
+          render();
+        });
+        grid.appendChild(btn);
+      }
     }
 
     function renderTimetable() {
       const now = new Date();
-      $('date-label').textContent = now.toLocaleDateString('ko-KR',
-        { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' });
+      const key = selectedKey();
+      const isToday = key === dateKey(now);
+      const [ky, km, kd] = key.split('-').map(Number);
+      const rel = isToday ? '' : (key > dateKey(now) ? ' · 미리 계획' : ' · 지난 날');
+      $('date-label').textContent = new Date(ky, km - 1, kd).toLocaleDateString('ko-KR',
+        { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' }) + rel;
+      $('go-today').hidden = isToday;
       renderSlotSummary();
 
       // 시간 설정 폼
       $('slot-form').hidden = !state.showSlotForm;
-      $('slot-toggle').textContent = state.showSlotForm ? '✕ 닫기' : '＋ 시간 설정';
+      $('slot-toggle').textContent = state.showSlotForm ? '✕ 설정' : '＋ 설정';
       const catSel = $('slot-category');
       const prevCat = catSel.value;
       catSel.textContent = '';
@@ -908,12 +1196,12 @@
       state.todos.forEach(t => suggest.appendChild(el('option', { value: t.text })));
 
       // 내가 설정한 시간만 시간순으로 표시
-      const slots = todaySlots();
+      const slots = slotsFor(key);
       const hours = Object.keys(slots).map(Number).sort((a, b) => a - b);
       const list = $('timetable');
       list.textContent = '';
       if (hours.length === 0) {
-        const li = el('li', null, '아직 설정한 시간이 없어요.');
+        const li = el('li', null, isToday ? '아직 설정한 시간이 없어요.' : '이 날은 아직 계획이 없어요. ＋ 설정으로 추가해 보세요.');
         li.className = 'empty';
         list.appendChild(li);
         return;
@@ -922,7 +1210,7 @@
         const s = slots[h];
         const cat = state.categories.find(c => c.name === s.category);
         const li = el('li');
-        li.className = 'slot' + (h === now.getHours() ? ' now' : '') + (s.certified ? ' certified' : '');
+        li.className = 'slot' + (isToday && h === now.getHours() ? ' now' : '') + (s.certified ? ' certified' : '');
         if (cat) li.style.setProperty('--c', cat.color);
 
         const row1 = el('div');
@@ -961,14 +1249,16 @@
           } else {
             row2.appendChild(el('span', null, '✅')); // 오래되어 사진은 지워졌지만 인증 기록은 남음
           }
-          const undo = el('button', { type: 'button' }, '취소');
-          undo.className = 'slot-undo';
-          undo.addEventListener('click', () => undoCertify(h));
-          row2.appendChild(undo);
-        } else {
+          if (isToday) {
+            const undo = el('button', { type: 'button' }, '취소');
+            undo.className = 'slot-undo';
+            undo.addEventListener('click', () => undoCertify(h));
+            row2.appendChild(undo);
+          }
+        } else if (isToday) {   // 인증은 오늘 계획에서만 (다른 날은 계획만 적는다)
           const cam = el('button', { type: 'button' }, '📷 인증');
           cam.className = 'slot-cam';
-          if (h > now.getHours()) { cam.disabled = true; cam.title = '아직 시작되지 않은 시간이에요'; }
+          if (state.settings.lockFuture && h > now.getHours()) { cam.disabled = true; cam.title = '아직 시작되지 않은 시간이에요'; }
           cam.addEventListener('click', () => startCertify(h));
           row2.appendChild(cam);
         }
@@ -1113,6 +1403,28 @@
       return ['🥇', '🥈', '🥉'][i] || String(i + 1);
     }
 
+    // 내 오늘 계획을 랭킹 분야 판정용 칸 목록으로 바꾼다 (카테고리 이름도 글에 합쳐서 본다)
+    function mySlotItems() {
+      return Object.entries(todaySlots())
+        .filter(([, s]) => s.text.trim())
+        .map(([h, s]) => ({
+          hour: Number(h),
+          emoji: s.emoji || (s.category ? emojiOfCategory(s.category) : ''),
+          text: `${s.category} ${s.text}`,
+          done: s.certified
+        }));
+    }
+    function renderRankTabs() {
+      const box = $('rank-tabs');
+      box.textContent = '';
+      RANK_CATS.forEach(c => {
+        const b = el('button', { type: 'button' }, c.label);
+        b.className = 'filter-btn' + (state.rankCat === c.id ? ' active' : '');
+        b.addEventListener('click', () => { state.rankCat = c.id; render(); });
+        box.appendChild(b);
+      });
+    }
+
     function renderRanking() {
       const showDetail = state.rankDetail && VIRTUAL_KINGS.some(k => k.id === state.rankDetail);
       if (!showDetail) state.rankDetail = null;
@@ -1120,18 +1432,29 @@
       $('rank-detail').hidden = !state.rankDetail;
       if (state.rankDetail) { renderKingDetail(); return; }
 
-      const me = dayStats({ slots: todaySlots() });
-      const board = [{ id: 'me', name: state.nickname || '나', avatar: '🙋', mine: true, ...me }]
-        .concat(server.todayRanking())
-        .sort(byScore);
+      renderRankTabs();
+      const rc = RANK_CATS.find(c => c.id === state.rankCat) || RANK_CATS[0];
+      const me = itemsStats(mySlotItems().filter(rc.match));
+      const board = [];
+      // 내 계획 중 이 분야 칸이 있을 때만 순위에 넣는다 ('모두의 왕'은 항상)
+      if (me.planned > 0 || rc.id === 'all') board.push({ id: 'me', name: state.nickname || '나', avatar: '🙋', mine: true, ...me });
+      board.push(...server.todayRanking(rc));
+      board.sort(byScore);
 
       const king = board[0];
-      $('king-banner').textContent = king.cert > 0
-        ? `👑 ${king.mine && !state.nickname ? '내' : king.avatar + ' ' + king.name} 님이 오늘의 실천왕!`
-        : '아직 인증한 사람이 없어요. 첫 인증으로 오늘의 실천왕에 도전해 보세요!';
+      $('king-banner').textContent = king && king.cert > 0
+        ? `👑 ${king.mine && !state.nickname ? '내' : king.avatar + ' ' + king.name} 님이 오늘의 ${rc.king}!`
+        : (rc.id === 'all'
+          ? '아직 인증한 사람이 없어요. 첫 인증으로 오늘의 실천왕에 도전해 보세요!'
+          : `아직 ${rc.king}이 없어요. 이 분야의 계획을 세우고 인증해 보세요!`);
 
       const ol = $('today-ranking');
       ol.textContent = '';
+      if (board.length === 0) {
+        const li = el('li', null, '이 분야에 도전한 사람이 아직 없어요.');
+        li.className = 'empty';
+        ol.appendChild(li);
+      }
       board.forEach((r, i) => {
         const li = el('li');
         li.className = 'rank-item' + (i === 0 && r.cert > 0 ? ' first' : '') + (r.mine ? '' : ' link');
@@ -1503,10 +1826,24 @@
     });
     $('slot-toggle').addEventListener('click', () => {
       state.showSlotForm = !state.showSlotForm;
-      if (state.showSlotForm) $('slot-hour').value = String(new Date().getHours());
+      if (state.showSlotForm) $('slot-hour').value = state.selectedDate ? '9' : String(new Date().getHours());
       render();
       if (state.showSlotForm) $('slot-text').focus();
     });
+    $('cal-toggle').addEventListener('click', () => {
+      state.showCal = !state.showCal;
+      state.calMonth = monthStart(selectedKey());
+      render();
+    });
+    $('cal-prev').addEventListener('click', () => {
+      state.calMonth = new Date(state.calMonth.getFullYear(), state.calMonth.getMonth() - 1, 1);
+      render();
+    });
+    $('cal-next').addEventListener('click', () => {
+      state.calMonth = new Date(state.calMonth.getFullYear(), state.calMonth.getMonth() + 1, 1);
+      render();
+    });
+    $('go-today').addEventListener('click', () => { state.selectedDate = null; render(); });
     $('slot-form').addEventListener('submit', e => {
       e.preventDefault();
       const text = $('slot-text');
@@ -1545,6 +1882,15 @@
     $('btn-plan').addEventListener('click', () => { state.view = 'plan'; render(); window.scrollTo(0, 0); });
     $('nav-rank').addEventListener('click', () => { state.view = 'rank'; state.rankDetail = null; render(); window.scrollTo(0, 0); });
     $('btn-log').addEventListener('click', () => { state.view = 'log'; state.openRoom = null; render(); window.scrollTo(0, 0); });
+    $('nav-settings').addEventListener('click', openSettings);
+    $('set-close').addEventListener('click', closeSettings);
+    $('set-name-form').addEventListener('submit', e => {
+      e.preventDefault();
+      setNickname($('set-name').value);
+    });
+    $('set-keep').addEventListener('change', e => setKeepDays(e.target.value));
+    $('set-lock').addEventListener('change', e => { state.settings.lockFuture = e.target.checked; commit(); });
+    $('set-reset').addEventListener('click', resetAll);
     $('btn-camera').addEventListener('click', openCamera);
     $('camera-input').addEventListener('change', e => onCameraPhoto(e.target.files[0]));
     $('post-form').addEventListener('submit', e => { e.preventDefault(); submitPost(); });
@@ -1552,7 +1898,7 @@
     $('photo-input').addEventListener('change', e => finishCertify(e.target.files[0]));
     $('photo-modal').addEventListener('click', () => { $('photo-modal').hidden = true; });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { $('photo-modal').hidden = true; closeMembers(); }
+      if (e.key === 'Escape') { $('photo-modal').hidden = true; closeMembers(); closeSettings(); }
     });
     // 자정을 넘겨 켜 둔 화면이 다시 보이면 오늘 날짜로 새로 그린다
     document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
